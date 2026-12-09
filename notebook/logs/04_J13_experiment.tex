@@ -1,0 +1,133 @@
+\chapter{Junior Lab, Building 4: vertical site comparison}\label{log:J13}
+\noindent\textbf{Experiment log file:} \path{logs/04_J13_experiment.tex}\par
+\subsection*{Objectives}
+Measure the Junior Lab coincidence rate and pulse spectrum and assess whether their differences from Baker survive environmental and detector-temperature checks.
+\subsection*{Procedure and apparatus}
+The retained arrangement uses the pair in coincidence mode with one logging stream. The nominal telescope normal is vertical for this run. Read elapsed timestamps, coincidence flags, peak-voltage estimates, board temperature/pressure, and recorded dead time. The figure shows the apparatus type; the actual active spacing and instrument settings were not logged.
+\input{diagrams/apparatus.tex}
+\noindent\textit{Diagram reconstructed from the recorded arrangement and manual; dimensions marked nominal were not measured for the uploaded pair.}
+
+\section{2026-11-13: Acquire the J13 stream and preserve its metadata}\label{entry:J13:acquisition}
+\entrymeta{logs/04_J13_experiment.tex}{acquisition date; entry reconstructed 2026-12-04}
+\textbf{Acquisition start:} 2026-11-13T16:00:00-05:00\par
+\textbf{End inferred from elapsed time:} 2026-11-14T13:16:19.490000-05:00\par
+\textbf{Original analysis date:} unrecorded. \textbf{Entry written:} 2026-12-04.\par
+\textbf{Raw file in repository:} \path{data/raw/JLabl_1600__11_13_2026.txt.gz}\par
+\textbf{Analysis alias:} \path{JLabl_1600__11_13_2026.txt}\par
+\textbf{SHA-256:} {\scriptsize\ttfamily\seqsplit{f75e150cc051e46c282d1ea9a858d56d9f8eed1c17a731c4684ca1195d6b034a}}\par
+The acquisition date is assigned from the corrected user manifest. The device's own launch-calendar header is
+\texttt{1/1/2019}. The final elapsed timestamp, rather than the calendar text, sets the duration. No contemporaneous note
+records a stop-button time, LED behavior, handling disturbance, cable change, or apparatus photograph for this run.
+The retrospective audit therefore records only what can be recovered from the file and supplied location metadata.
+
+
+\section{2026-12-04: Audit J13 continuity, counts, and logged busy time}\label{entry:J13:audit}
+\entrymeta{logs/04_J13_experiment.tex}{reconstruction}
+The replay checks that event numbers begin at one and increase by one, elapsed timestamps never decrease,
+coincidence flags are binary, dead times are nonnegative, all numerical fields used are finite, and there is one logging ID.
+The stream passed these checks. That establishes a consistent saved stream; it does not prove that there was no unlogged
+power interruption before its first event, nor that the partner detector was always live.
+\begin{center}
+\small
+\begin{tabular}{p{43mm}p{39mm}p{63mm}}
+\toprule
+Quantity & Recovered value & Uncertainty / interpretation \\
+\midrule
+All logged triggers & 223,973 & count; Poisson model used for rates \\
+Flagged coincidences & 10,845 & count; standard deviation 104.1 \\
+Elapsed wall duration & 76,579.490 s & 1 ms output precision; clock accuracy uncalibrated \\
+Sum of all trigger dead times & 4,200.819151 s & logging detector only \\
+Live exposure & 72,378.670849 s & wall duration minus all-trigger busy time \\
+Logging live fraction & 94.514\% & does not establish partner live fraction \\
+Largest gap between triggers & 5.421 s & no gap above 60 s acceptance limit \\
+Coincidence median pulse & 36.730 mV & gain systematic unknown \\
+Board temperature range & 24.91--30.94 C & BMP280 sensor; calibration unknown \\
+Board pressure range & 997.32--1,000.82 hPa & sensor accuracy not established \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first logged trigger occurs 748 ms after the boot-relative origin. The retained reduction counts wall exposure from that origin to the last timestamp, matching the original reduction. Dropping the small leading interval would change this run's rate by less than 0.0010\%.
+
+The nominal location is the Junior Lab area, presumed third floor of Building 4. The run is cooler in the regional atmosphere but warmer at the detector board than Hayden. Those are different temperature variables with different mechanisms. Its pulse distribution therefore requires a detector-temperature comparison in addition to a weather correction.
+
+Decision supported by these observations: Compare the twelve-bin spectrum and its tails with Baker, then repeat the shape comparison within a shared board-temperature interval.
+
+\section{2026-12-04: Reconstruct J13 raw monitoring and numerical excerpts}\label{entry:J13:rawplots}
+\entrymeta{logs/04_J13_experiment.tex}{reconstruction}
+The following table gives actual saved event rows, including noncoincident triggers. The full eight-row excerpt is \path{data/J13_raw_excerpt.csv}.
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+Event & Elapsed ms & Peak mV & Board C & Dead time us & Coinc. \\
+\midrule
+1 & 748 & 9.18 & 24.92 & 95,945 & 0 \\
+2 & 817 & 11.70 & 24.91 & 6,267 & 0 \\
+3 & 1,059 & 12.14 & 24.91 & 1,850 & 0 \\
+4 & 1,225 & 48.51 & 24.91 & 1,849 & 0 \\
+5 & 1,371 & 8.87 & 24.92 & 1,850 & 0 \\
+6 & 1,714 & 12.74 & 24.92 & 49,818 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The plots show the uncorrected coincidence rate in one-hour bins, the all-trigger rate, and the logged board
+temperature and pressure. Each point's counting error is \(\sqrt{N}/L\), conditional on the reconstructed live exposure.
+Board-sensor traces are thinned for display; the reduction uses all events for dead-time sums.
+These figures were generated on 4 December. Their time axes refer to acquisition, not to the figure-creation date.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\linewidth]{figures/J13_raw_monitoring.pdf}
+\caption{J13: raw monitoring reconstructed on 2026-12-04 from the original event stream. Rate bars are one counting standard deviation. Sensor calibration uncertainties are unavailable.}
+\end{figure}
+
+
+\section{2026-12-04: Reduce J13 to rates and the pulse-height distribution}\label{entry:J13:reduce}
+\entrymeta{logs/04_J13_experiment.tex}{reconstruction}
+\begin{center}
+\small
+\begin{tabular}{p{43mm}p{49mm}p{53mm}}
+\toprule
+Estimator & Value (Hz unless noted) & Uncertainty convention \\
+\midrule
+Wall-normalized & 0.141618 & not used for site inference \\
+Live-time raw & 0.149837 $\pm$ 0.001439 & one counting standard deviation \\
+Pressure only & 0.147982 & fixed adopted pressure coefficient \\
+Pressure + atmospheric T & 0.145763 $\pm$ 0.001400 & fixed adopted coefficients and proxy \\
+Standardized exposure & 74,401.432 s & effective exposure; not extra clock time \\
+\bottomrule
+\end{tabular}
+\end{center}
+The common weather construction is recorded in \hyperref[log:weather]{the environmental log}. The total standardization changes this run's raw live-time rate by -2.719\%. It changes exposure, not the counted events. The two raw/calibrated-looking ADC columns must not be combined
+as two detector amplitudes; the retained pulse histogram uses the logging detector's \texttt{SiPM[mV]} field.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\linewidth]{figures/J13_reduction.pdf}
+\caption{J13: hourly raw and weather-standardized rates, with one-standard-deviation counting bars, and the coincidence pulse-height histogram. All figures reconstructed 2026-12-04.}
+\end{figure}
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Pulse interval (mV) & Coincidences & Poisson count SD \\
+\midrule
+<10 & 393 & 19.8 \\
+10--15 & 444 & 21.1 \\
+15--20 & 324 & 18.0 \\
+20--25 & 704 & 26.5 \\
+25--30 & 1,182 & 34.4 \\
+30--35 & 1,640 & 40.5 \\
+35--40 & 1,849 & 43.0 \\
+40--50 & 1,890 & 43.5 \\
+50--60 & 1,046 & 32.3 \\
+60--80 & 761 & 27.6 \\
+80--100 & 333 & 18.2 \\
+$\geq100$ & 279 & 16.7 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The histogram intervals include the lower boundary and exclude the upper boundary; the final interval is open-ended. Counts sum to 10,845. No pulse-height selection is applied to the inclusive coincidence rate. For this stream the logged coincidence pulse range is 5.90--392.34 mV. No coincidence row reaches code 1023 in either ADC column in this audit; that check does not calibrate linearity or exclude other response distortions.
+
+Saved audit paths: \path{data/J13_five_minute_raw.csv}, \path{data/J13_hourly_audit.csv}, and \path{data/J13_pulse_counts.csv}.

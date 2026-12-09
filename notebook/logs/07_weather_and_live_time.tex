@@ -1,0 +1,221 @@
+\chapter{Live time, environmental alignment, and repeatability}\label{log:weather}
+\noindent\textbf{Experiment log file:} \path{logs/07_weather_and_live_time.tex}\par
+\subsection*{Objectives}
+Place recordings made on different dates on a common rate basis and test whether environmental changes can account for the Baker repeat and the inter-site differences.
+\subsection*{Procedure and apparatus}
+Recover five-minute live exposures, join external pressure and regional atmospheric temperature by UTC, construct effective exposures, and compare raw, pressure-only, and pressure-plus-temperature results. Examine coefficient scans, precipitation, geomagnetic activity, neutron monitors, and time-of-day matching.
+\input{diagrams/analysis.tex}
+\noindent\textit{Diagram reconstructed from the recorded arrangement and manual; dimensions marked nominal were not measured for the uploaded pair.}
+
+\section{2026-12-04: Reconstruct the counting likelihood and all-trigger dead-time correction}\label{entry:livetime}
+\entrymeta{logs/07_weather_and_live_time.tex}{reconstruction}
+
+\textbf{Original reduction session date:} unrecorded. The audited code is \path{analysis/field/analyze_field.py} and
+\path{analysis/field/cw/analysis.py}. For run \(r\), the raw live exposure is
+\[
+ L_r=t_{\rm last}-\sum_{i\in\mathrm{all\ logged\ triggers}}d_i,
+ \qquad R_{r,\rm raw}=N_{r,\rm coinc}/L_r.
+\]
+Elapsed time is converted from ms to s and dead time from us to s. Summing busy time only over coincidences would
+under-correct the exposure, because noncoincident triggers also occupy the logging electronics. The roughly 94.4 percent
+live fractions change the rates relative to wall-time rates by approximately 6 percent.
+
+The recorded live exposure is for the logging detector; unrecorded partner-detector dead time remains an efficiency
+uncertainty. The final event, rather than a separately measured acquisition-stop boundary, terminates each exposure.
+Accidental coincidences would contribute approximately \(R_{\rm acc}=W r_1r_2\) for independent singles rates and a
+full coincidence-window width \(W\). The partner singles rate and the exact timing-window convention are not recorded,
+so the project cannot claim a measured accidental subtraction from these files. The two ADC channels cannot supply
+the missing second-detector rate. Genuine mixed-particle coincidences are a separate issue from accidental timing overlap.
+The manual's approximate clock accuracy, one minute per day, corresponds to a possible duration-scale error of about
+0.069 percent. It was not calibrated here and is smaller than the run counting errors. Timestamp print precision is not
+the same quantity as clock accuracy.
+
+For a fixed exposure \(\mathcal E\), the counting model is \(N\sim\mathrm{Poisson}(R\mathcal E)\), giving
+\(\widehat R=N/\mathcal E\), \(\mathrm{SE}(\widehat R)=\sqrt N/\mathcal E\). Garwood 95 percent rate limits use chi-square quantiles.
+For independent runs \(A,B\) with rate ratio \(q=R_A/R_B\), condition on \(N_A+N_B\):
+\[
+ N_A\mid N_A+N_B\sim\mathrm{Binomial}\!\left(N_A+N_B,
+ \frac{q\mathcal E_A}{q\mathcal E_A+\mathcal E_B}\right).
+\]
+Invert a Clopper--Pearson interval for the binomial probability and transform with
+\(q=p\mathcal E_B/[(1-p)\mathcal E_A]\). These exact counting intervals do not include uncertainty in weather coefficients,
+gain, partner efficiency, or geometry. Inter-site ratios share the pooled Baker denominator and therefore have correlated errors.
+
+
+\section{2026-12-04: Trace the pressure and atmospheric-temperature sources}\label{entry:weather_sources}
+\entrymeta{logs/07_weather_and_live_time.tex}{reconstruction}
+
+\textbf{Original retrieval/analysis dates:} unrecorded. Saved raw responses preserve the data used; no new current-weather
+query is substituted for the historical archive. The exact original HTTP query strings were not saved for every retrieval.
+The input station names, date window, fields, processing, and raw response files are available for replay.
+
+Pressure comes from the Iowa Environmental Mesonet (IEM) ASOS archive for Boston Logan, station BOS/KBOS.
+The primary field is \texttt{mslp}, mean sea-level pressure in hPa (millibars). It is distinct from \texttt{alti}, the altimeter
+setting in inches of mercury, and from the detector's onboard \texttt{Pressure[Pa]}. Both alternate pressure choices were
+checked as sensitivity analyses. Sea-level pressure is used as an external local proxy; it is not a pressure measurement at
+the detector's floor.
+
+The main temperature proxy comes from \textbf{IEM's rawinsonde archive}, station KOKX (Brookhaven/Upton, New York),
+not the University of Wyoming archive. KGYX and KALB profiles are also saved for coverage and alternative-proxy checks.
+Ground-level Boston outdoor temperature and BMP280 board temperature are not the atmospheric mass-temperature proxy.
+The regional radiosonde proxy represents a different air column from Cambridge and carries spatial/model uncertainty.
+The original weather table spans UTC dates 9--21 November, covering all five acquisition windows and interpolation brackets.
+
+Saved raw data are \path{analysis/field/weather/KBOS_raw.csv}, \path{KOKX_raw.csv}, \path{KGYX_raw.csv},
+\path{KALB_raw.csv}, \path{kp_raw.json}, and \path{nmdb_raw.txt}, with the latter names relative to the same weather directory.
+The smaller \texttt{*\_nov09} files preserve the first-Baker date extension. The live-time weighted run values used below
+are in \path{analysis/field/results/run_environment.csv}.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Run & Mean pressure (hPa) & Atmospheric proxy (K) & Mean board C & Rate adjustment \\
+\midrule
+B09 & 1,010.605 & 249.056 & 28.833 & -0.843\% \\
+H11 & 1,010.724 & 248.896 & 27.436 & -0.874\% \\
+B12 & 1,006.289 & 248.275 & 29.074 & -1.675\% \\
+J13 & 1,004.414 & 245.599 & 30.340 & -2.719\% \\
+B17 & 1,027.061 & 251.092 & 30.962 & 2.106\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\linewidth]{figures/environment_time_series.pdf}
+\caption{Saved pressure observations and processed radiosonde proxies, with measurement windows shown on the pressure plot. Figure reconstructed 2026-12-04. No sensor/profile systematic error bars are available from these inputs.}
+\end{figure}
+
+
+\section{2026-12-04: Recover the temperature integral and standardized exposure}\label{entry:weather_math}
+\entrymeta{logs/07_weather_and_live_time.tex}{reconstruction}
+
+The reduction first divides a run into 300-second elapsed-time bins. The final partial bin retains its actual duration.
+Busy time from all triggers is subtracted within each bin. Weather is evaluated at each bin midpoint after conversion
+of the acquisition manifest to UTC. Pressure interpolation must be bracketed by reports no more than two hours apart.
+
+For each sounding, pressure and temperature levels are cleaned and sorted, duplicates are averaged, and temperature is
+interpolated on a 1 hPa grid using log pressure as the interpolation coordinate. The main mass-temperature proxy is
+\[
+ T_m\simeq\frac{1}{1000\ \mathrm{hPa}}\int_0^{1000\ \mathrm{hPa}}T(p)\,dp.
+\]
+This follows from atmospheric mass per unit area being proportional to pressure interval under hydrostatic balance.
+The algorithm requires at least twelve levels, top pressure at most 25 hPa for the full proxy, bottom pressure at least
+950 hPa, and no pressure-level gap above 160 hPa. Endpoint extension near the ends of the integration interval is an
+approximation. Usable full KOKX profiles bracket the exposure with interpolation gaps no more than 24 hours.
+The alternative lower-column proxy averages KOKX and KGYX integrals over 100--1000 hPa with a 36-hour gap limit.
+
+The adopted multiplicative rate model is
+\[
+ R_i=R_0\exp\{\beta(P_i-P_0)+\alpha(T_{m,i}-T_0)\},
+\]
+with \(\beta=-0.00141\ \mathrm{hPa^{-1}}\), \(P_0=1013.25\) hPa, \(\alpha=-0.0030\ \mathrm{K^{-1}}\),
+and \(T_0=250.6341938\) K, the live-time weighted vertical-Baker reference proxy.
+The pressure coefficient is adopted from the CosmicWatch manual. The temperature coefficient is an external
+surface-telescope assumption motivated by the mass-temperature treatment; it was not calibrated for this exact pair.
+The data do not precisely determine it: the archived within-run fit after pressure gives
+\(\alpha=0.00024\) with 95 percent interval approximately [\(-0.00850\), \(0.00900\)] \(\mathrm{K^{-1}}\).
+
+Since expected counts add, the corrected rate uses the sum of effective exposures:
+\[
+ \mathcal E=\sum_i L_i\exp\{\beta(P_i-P_0)+\alpha(T_{m,i}-T_0)\},
+ \qquad \widehat R_0=\frac{\sum_iN_i}{\mathcal E}.
+\]
+It is not the unweighted mean of independently corrected short-bin rates, and it does not generate additional live time.
+The actual live exposure and the effective exposure are both tabulated. Pressure-only and raw results correspond to
+\(\alpha=0\) and \(\alpha=\beta=0\), respectively.
+
+
+\section{2026-12-04: Check the Baker repeat and the remaining site differences}\label{entry:weather_results}
+\entrymeta{logs/07_weather_and_live_time.tex}{reconstruction}
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Rate ratio & Raw & Pressure & Pressure + T & 95\% counting interval \\
+\midrule
+B17/B09 & 0.9732 & 0.9961 & 1.0022 & [0.9812, 1.0236] \\
+H11/Baker & 0.9149 & 0.8988 & 0.8941 & [0.8733, 0.9153] \\
+J13/Baker & 0.9367 & 0.9121 & 0.8984 & [0.8799, 0.9174] \\
+B12/Baker & 0.9729 & 0.9498 & 0.9431 & [0.9123, 0.9748] \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\linewidth]{figures/rates_and_ratios.pdf}
+\caption{Rates with one-standard-deviation counting bars and main corrected ratios with exact 95 percent counting intervals. Weather/model errors are excluded from these bars. Reconstructed 2026-12-04.}
+\end{figure}
+Late/early Baker changes from 0.9732 before weather correction to 0.9961 with pressure only and 1.0022 with pressure
+plus the adopted temperature proxy. Predicting late Baker from early Baker gives 38,586.8 counts using live exposure only,
+37,701.7 with pressure, and 37,472.3 with pressure plus temperature; 37,554 are observed. The corresponding count-difference
+standard deviations, including the early-reference counting error, are 412.9, 405.5, and 403.6.
+
+Pressure already brings the Baker repeat into counting agreement. The additional agreement after adopting \(\alpha\)
+is not an independent measurement of that coefficient. Pooling the two vertical Baker runs adds counts and effective
+exposures: \(N_B=48\,758\), \(\mathcal E_B=300\,531.8734\) s, and
+\(R_B=0.1622390\pm0.0007347\) Hz.
+
+The primary Hayden/Baker ratio is 0.8941 and Junior Lab/Baker is 0.8984. These correspond to approximately 10.6 and
+10.2 percent lower detector rates. Tilt/vertical Baker is 0.9431, a 5.7 percent decrease under the nominal environmental model.
+Site, date, and any unrecorded apparatus changes are confounded because the sites were not measured simultaneously.
+Thus the remaining differences are recorded responses, not uniquely identified material attenuation.
+
+
+\section{2026-12-04: Test environmental sensitivity without claiming zero environmental effect}\label{entry:weather_robustness}
+\entrymeta{logs/07_weather_and_live_time.tex}{reconstruction}
+The archived coefficient scan uses
+\[
+\begin{aligned}
+\beta&\in\{-0.002,-0.00141,-0.0008\}\ \mathrm{hPa^{-1}},\\
+\alpha&\in\{0,-0.0015,-0.0030,-0.0045\}\ \mathrm{K^{-1}}.
+\end{aligned}
+\]
+These are scenario choices, not a joint probability distribution or
+confidence region. Their ratio ranges are:
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Ratio & Minimum in coefficient scan & Maximum in coefficient scan \\
+\midrule
+B17/B09 & 0.9861 & 1.0150 \\
+H11/Baker & 0.8852 & 0.9057 \\
+J13/Baker & 0.8819 & 0.9227 \\
+B12/Baker & 0.9305 & 0.9597 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The inter-site deficits remain under these choices, while their precise magnitudes change. The onboard-pressure and regional
+temperature alternatives also preserve the qualitative site ordering. Matching local-hour strata gives Hayden/Baker 0.8903,
+Junior Lab/Baker 0.8989, tilt/vertical 0.9487, and late/early Baker 1.00095, each with its own counting interval in
+\path{analysis/field/results/run_checks.json}. These checks use a subset of the available counts in each comparison.
+
+No positive hourly precipitation is recorded in the overlapping KBOS reports for any run. This is a check at the airport,
+not proof of zero local rain or zero water loading on every roof. The largest overlapping GFZ Kp index is 4.667.
+Newark and Oulu neutron-monitor means are also archived. They are indicators of common cosmic-ray variability, not
+detectors with the same particle or energy response as this telescope. Their run means relative to pooled Baker vary by
+up to about 1.43 percent; the earliest Baker is about 1.4 percent below that pooled mean. The earlier informal description
+``within about one percent'' is therefore too compressed for that particular comparison.
+
+The archived unit-proxy correction using either monitor leaves the inter-site deficits qualitatively present. It is a stress
+test, not a calibrated one-for-one muon correction. Late Baker's corrected day/other-hours rate ratio is 1.0009 with
+95 percent counting interval [0.9799, 1.0223], so this run has no resolved large day/other-hours difference under that selection.
+The defensible result is that known environmental variations were checked and the main site differences survive the
+tested corrections. Environmental effects were present and cannot be declared absent or exhaustively ruled out.
+
+
+\section{2026-12-04: Resolve the 1004 hPa versus 1010.6 hPa pressure discrepancy}\label{entry:pressure_discrepancy}
+\entrymeta{logs/07_weather_and_live_time.tex}{reconstruction}
+
+The value 1010.6046 hPa is the live-time weighted mean KBOS pressure over the B09 acquisition. The first-Baker nominal
+start has interpolated pressure 1006.74 hPa; its first five-minute midpoint has 1006.7775 hPa. The run reaches 1012.2 hPa.
+The approximately 1004.04 hPa value in a broader six-hour display belongs to 00:00--06:00 EST on 9 November, before the
+16:30 start. A plot beginning earlier in the day and a run-mean annotation therefore describe different time windows.
+The reconstruction keeps acquisition-window shading so that they cannot be mistaken for the same sample.
+
+The raw source field is \texttt{mslp}; the API and station/field choices are recorded in the data-source register. The
+correction interpolates all applicable observations during the actual run, rather than applying 1010.6 hPa as a constant
+to every event or adopting the first displayed pressure as a run mean.

@@ -1,0 +1,68 @@
+{
+  "date": "2026-11-17",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.41",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8"
+  },
+  "automated_tests": {
+    "count": 27,
+    "status": "passed",
+    "command": "python -m unittest discover -s tests -v"
+  },
+  "study": {
+    "status": "passed",
+    "command": "python study.py",
+    "seed": 813
+  },
+  "browser_workflow": {
+    "status": "passed",
+    "checks": [
+      "station change",
+      "thickness edit changes prediction",
+      "map calculation",
+      "grid CSV export",
+      "add and remove a solid",
+      "configuration JSON save"
+    ],
+    "javascript_errors": 0
+  },
+  "report": {
+    "pages": 8,
+    "visual_review": "all rendered pages checked"
+  },
+  "experimental_calibration": "No matched open-sky/known-absorber calibration of the supplied hardware. The native pilot location and active spacing are unknown.",
+  "building_inputs": "Local structural sections and thicknesses are provisional. See docs/buildings_and_access.md.",
+  "sha256": {
+    "configs/baker.json": "462c8f6d496ad8820bfb2811db0412d28ce5ce111a0bd40229c1d145a1f9995e",
+    "configs/building4.json": "5a1f24cc482c6e8ac7b250f959ebcb090b520c318dc332c046c9e7d0236de5cf",
+    "configs/generic.json": "f70711859fe6d1bb6dd5fe34c3b1a172e6d237d8dd6eb492038e1eec76eb938e",
+    "configs/hayden.json": "5abd5b70805a8453b9e942f7a1edea0b8ccc5795f78f051b530810e49e989408",
+    "configs/layers_demo.json": "b7c57a4fd7ddfb314dfd96aaef79f9f71d60d1ac0b8023fe3ca9e19b7833e416",
+    "configs/open_sky.json": "45b3f2dce02bd1e7c328db7da6455bb165580d98f1ebae96601c42800bf747c3",
+    "cw/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cw/__main__.py": "4f517f528f7234e6f21cb03a1f41409df1be9eab98a43600fd490d57150bf3a7",
+    "cw/analysis.py": "e8c12724b1d170058d9ab6484953b3b1062d29a1f580f07b829e269fa1954917",
+    "cw/config.py": "2d6c16ae99616a4a7baca528127277a2674fcfe4eb37fba62f790a2a467e074f",
+    "cw/detector.py": "f1d0f4fd17acb6c8e04b3dd9644e3f1374358ca5a7412b3ac7361493f8c54b87",
+    "cw/engine.py": "17949a9f56eaf65862fe4f9a48eed6de2cd59ac6b6fe9d0e731b05a77e22311b",
+    "cw/geometry.py": "591073795afed98306766fa02aff4d7db1cee11eb4a9835f441f821dd6c3d56c",
+    "cw/materials.py": "dcff32feddf9c525bd009a5b0bb9d66d205ade4216561af1f5e48cfe66348d5e",
+    "cw/server.py": "1ea0d9702b3ff0dc399835d27738788a78ad204ae5c9590972c5477e3228bf54",
+    "cw/source.py": "a6ffda6b3e72a15bb42cc7f2e5234ec04bd19447e682fa6c6de4ff21036e2a19",
+    "cw/transport.py": "bf4f9bf9545dc8836a35f634ca502355779d24a252a31c8422bded9cdd5e3c9a",
+    "cw/visual.py": "b2a4ccc5e6eb2615d78a88df49b9be9a7843aec05a57cca6bcffc10b8c4afedd",
+    "examples/split_control.py": "3821640f2845ccaf6b2486d65d9a2dfc28c6775eceb77152973d87c1e8eaa671",
+    "study.py": "b0fd391d1f349473dd2fdcdcf0c2ce51b0ca57ba1636af2916dc865c2e3a5244",
+    "tests/test_compare.py": "7eef2b4ff33f3ae67123b218359bb561c38eef3340f0824fc37366e9f0cb96ca",
+    "tests/test_physics.py": "14a73d161c1a8118ffbfaac5c5ab63d18062e0e4a8565a3d78113ddd67ab47be"
+  },
+  "delivery_check": {
+    "clean_archive_extraction": "passed",
+    "unit_tests": "27 passed",
+    "cli_simulation": "passed",
+    "native_log_analysis": "passed"
+  }
+}

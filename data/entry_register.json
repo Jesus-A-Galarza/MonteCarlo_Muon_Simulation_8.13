@@ -1,0 +1,380 @@
+[
+  {
+    "date": "2026-12-04",
+    "title": "How this retrospective notebook is dated",
+    "label": "entry:provenance",
+    "file": "notebook/logs/00_campaign_setup.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Recover the acquisition ledger and original files",
+    "label": "entry:ledger",
+    "file": "notebook/logs/00_campaign_setup.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Preserve the first-Baker date correction",
+    "label": "entry:datefix",
+    "file": "notebook/logs/00_campaign_setup.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Record the data fields and unresolved apparatus settings",
+    "label": "entry:fields",
+    "file": "notebook/logs/00_campaign_setup.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-11-09",
+    "title": "Acquire the B09 stream and preserve its metadata",
+    "label": "entry:B09:acquisition",
+    "file": "notebook/logs/01_B09_experiment.tex",
+    "status": "acquisition date; entry reconstructed 2026-12-04"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Audit B09 continuity, counts, and logged busy time",
+    "label": "entry:B09:audit",
+    "file": "notebook/logs/01_B09_experiment.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Reconstruct B09 raw monitoring and numerical excerpts",
+    "label": "entry:B09:rawplots",
+    "file": "notebook/logs/01_B09_experiment.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Reduce B09 to rates and the pulse-height distribution",
+    "label": "entry:B09:reduce",
+    "file": "notebook/logs/01_B09_experiment.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-11-11",
+    "title": "Acquire the H11 stream and preserve its metadata",
+    "label": "entry:H11:acquisition",
+    "file": "notebook/logs/02_H11_experiment.tex",
+    "status": "acquisition date; entry reconstructed 2026-12-04"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Audit H11 continuity, counts, and logged busy time",
+    "label": "entry:H11:audit",
+    "file": "notebook/logs/02_H11_experiment.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Reconstruct H11 raw monitoring and numerical excerpts",
+    "label": "entry:H11:rawplots",
+    "file": "notebook/logs/02_H11_experiment.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Reduce H11 to rates and the pulse-height distribution",
+    "label": "entry:H11:reduce",
+    "file": "notebook/logs/02_H11_experiment.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-11-12",
+    "title": "Acquire the B12 stream and preserve its metadata",
+    "label": "entry:B12:acquisition",
+    "file": "notebook/logs/03_B12_experiment.tex",
+    "status": "acquisition date; entry reconstructed 2026-12-04"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Audit B12 continuity, counts, and logged busy time",
+    "label": "entry:B12:audit",
+    "file": "notebook/logs/03_B12_experiment.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Reconstruct B12 raw monitoring and numerical excerpts",
+    "label": "entry:B12:rawplots",
+    "file": "notebook/logs/03_B12_experiment.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Reduce B12 to rates and the pulse-height distribution",
+    "label": "entry:B12:reduce",
+    "file": "notebook/logs/03_B12_experiment.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-11-13",
+    "title": "Acquire the J13 stream and preserve its metadata",
+    "label": "entry:J13:acquisition",
+    "file": "notebook/logs/04_J13_experiment.tex",
+    "status": "acquisition date; entry reconstructed 2026-12-04"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Audit J13 continuity, counts, and logged busy time",
+    "label": "entry:J13:audit",
+    "file": "notebook/logs/04_J13_experiment.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Reconstruct J13 raw monitoring and numerical excerpts",
+    "label": "entry:J13:rawplots",
+    "file": "notebook/logs/04_J13_experiment.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Reduce J13 to rates and the pulse-height distribution",
+    "label": "entry:J13:reduce",
+    "file": "notebook/logs/04_J13_experiment.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-11-17",
+    "title": "Acquire the B17 stream and preserve its metadata",
+    "label": "entry:B17:acquisition",
+    "file": "notebook/logs/05_B17_experiment.tex",
+    "status": "acquisition date; entry reconstructed 2026-12-04"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Audit B17 continuity, counts, and logged busy time",
+    "label": "entry:B17:audit",
+    "file": "notebook/logs/05_B17_experiment.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Reconstruct B17 raw monitoring and numerical excerpts",
+    "label": "entry:B17:rawplots",
+    "file": "notebook/logs/05_B17_experiment.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Reduce B17 to rates and the pulse-height distribution",
+    "label": "entry:B17:reduce",
+    "file": "notebook/logs/05_B17_experiment.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-11-12",
+    "title": "Document the original geometry research and provisional building sections",
+    "label": "entry:buildings",
+    "file": "notebook/logs/06_transport_and_validation.tex",
+    "status": "historical checkpoint explicitly dated in archived source; entry reconstructed 2026-12-04"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Recover the implemented ground muon source and angular convention",
+    "label": "entry:source",
+    "file": "notebook/logs/06_transport_and_validation.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Recover the geometric integral, material propagation, and transmission estimator",
+    "label": "entry:transmission",
+    "file": "notebook/logs/06_transport_and_validation.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-11-17",
+    "title": "Archive the numerical verification and external benchmark checks",
+    "label": "entry:verification",
+    "file": "notebook/logs/06_transport_and_validation.tex",
+    "status": "historical verification explicitly dated in archived source; entry reconstructed 2026-12-04"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Record the pilot reduction, planning counts, and unrealized acquisition plan",
+    "label": "entry:planning",
+    "file": "notebook/logs/06_transport_and_validation.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Reconstruct the counting likelihood and all-trigger dead-time correction",
+    "label": "entry:livetime",
+    "file": "notebook/logs/07_weather_and_live_time.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Trace the pressure and atmospheric-temperature sources",
+    "label": "entry:weather_sources",
+    "file": "notebook/logs/07_weather_and_live_time.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Recover the temperature integral and standardized exposure",
+    "label": "entry:weather_math",
+    "file": "notebook/logs/07_weather_and_live_time.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Check the Baker repeat and the remaining site differences",
+    "label": "entry:weather_results",
+    "file": "notebook/logs/07_weather_and_live_time.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Test environmental sensitivity without claiming zero environmental effect",
+    "label": "entry:weather_robustness",
+    "file": "notebook/logs/07_weather_and_live_time.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Resolve the 1004 hPa versus 1010.6 hPa pressure discrepancy",
+    "label": "entry:pressure_discrepancy",
+    "file": "notebook/logs/07_weather_and_live_time.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Preserve the original forward-model mismatch and normalization choice",
+    "label": "entry:initial_mismatch",
+    "file": "notebook/logs/08_overburden_fits.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Recover the roof scan and inversion procedure",
+    "label": "entry:roof_procedure",
+    "file": "notebook/logs/08_overburden_fits.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Record the fitted vertical results and their scope",
+    "label": "entry:roof_results",
+    "file": "notebook/logs/08_overburden_fits.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Test normalization, spacing, and composition degeneracies",
+    "label": "entry:roof_degeneracy",
+    "file": "notebook/logs/08_overburden_fits.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Evaluate the held-out tilt without retuning the vertical fit",
+    "label": "entry:roof_holdout",
+    "file": "notebook/logs/08_overburden_fits.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Recover the inclusive voltage bins and audit all pulse counts",
+    "label": "entry:pulse_bins",
+    "file": "notebook/logs/09_pulse_spectra.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Locate the Hayden deficit and reconstruct the 76 percent estimator",
+    "label": "entry:deficit",
+    "file": "notebook/logs/09_pulse_spectra.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Test full-spectrum shape differences and apply Holm adjustment",
+    "label": "entry:holm",
+    "file": "notebook/logs/09_pulse_spectra.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Recover the gain mechanism and the temperature overlap",
+    "label": "entry:board_overlap",
+    "file": "notebook/logs/10_detector_temperature.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Repeat targeted shape and threshold checks within temperature strata",
+    "label": "entry:board_results",
+    "file": "notebook/logs/10_detector_temperature.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Document what actually changes between the transport and chord calculations",
+    "label": "entry:chord_difference",
+    "file": "notebook/logs/11_tilt_response.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Recover the pulse-spectrum transfer and its normalization",
+    "label": "entry:transfer",
+    "file": "notebook/logs/11_tilt_response.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Compare held-out shape agreement with the unresolved rate mismatch",
+    "label": "entry:tilt_results",
+    "file": "notebook/logs/11_tilt_response.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Recover finite-area maps, slab openings, and paired geometry revisions",
+    "label": "entry:maps",
+    "file": "notebook/logs/12_scenario_studies.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Record the public 3D-mesh sightline exploration and its limits",
+    "label": "entry:external_mesh",
+    "file": "notebook/logs/12_scenario_studies.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Separate quantified errors from unresolved systematic effects",
+    "label": "entry:uncertainties",
+    "file": "notebook/logs/13_reproducibility_and_uncertainties.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Audit the reconstruction and replay the preserved analysis",
+    "label": "entry:replay",
+    "file": "notebook/logs/13_reproducibility_and_uncertainties.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Index the analysis records and preserve corrections",
+    "label": "entry:fileindex",
+    "file": "notebook/logs/13_reproducibility_and_uncertainties.tex",
+    "status": "reconstruction"
+  },
+  {
+    "date": "2026-12-04",
+    "title": "Record external sources used by the process",
+    "label": "entry:sources",
+    "file": "notebook/logs/13_reproducibility_and_uncertainties.tex",
+    "status": "reconstruction"
+  }
+]

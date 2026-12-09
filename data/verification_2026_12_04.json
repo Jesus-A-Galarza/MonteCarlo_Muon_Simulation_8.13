@@ -1,0 +1,18 @@
+{
+  "reconstruction_date": "2026-12-04",
+  "event_and_weather_replay": "passed: all numeric values equal archived corrected tables",
+  "original_test_suite": "27 tests passed on current replay",
+  "raw_streams": 5,
+  "coincidences": 71624,
+  "live_h": 127.16434819111112,
+  "latex_logs": 14,
+  "dated_entries": 54,
+  "pdf_pages": 71,
+  "pdf_bookmarks": 69,
+  "pdf_links": 255,
+  "invalid_internal_links": 0,
+  "unresolved_references": false,
+  "latex_overfull_or_missing_glyph_warnings": 0,
+  "visual_review": "All final pages rendered and reviewed; hardware-diagram spacing corrected; plots remain in their entries",
+  "chord_kernel_refit": "not reproduced; original fit executable not recovered; archived vector audited"
+}

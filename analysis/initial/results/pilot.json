@@ -1,0 +1,39 @@
+{
+  "file": "FileC031.txt",
+  "device": "HendrikLorentz",
+  "records_read": 93156,
+  "counted_events": 93156,
+  "coincidences": 3812,
+  "all_flags": 3812,
+  "min_mv": null,
+  "wall_s": 25959.449,
+  "dead_s": 1463.583598,
+  "live_s": 24495.865402,
+  "live_fraction": 0.943620390479012,
+  "coinc_wall_hz": 0.14684441106588972,
+  "coinc_live_hz": 0.1556180987052927,
+  "coinc_live_se_hz": 0.002520482340529662,
+  "coinc_live_ci95": [
+    0.15071682288838628,
+    0.16063817587069804
+  ],
+  "trigger_live_hz": 3.802927492914545,
+  "trigger_live_se_hz": 0.012459844693675599,
+  "start_ms": 0.0,
+  "last_ms": 25959449.0,
+  "tempc_min_med_max": [
+    26.32,
+    29.24,
+    29.35
+  ],
+  "pressurepa_min_med_max": [
+    100167.77,
+    100466.53,
+    100591.86
+  ],
+  "sipmmv_min_med_max": [
+    5.88,
+    12.25,
+    448.14
+  ]
+}

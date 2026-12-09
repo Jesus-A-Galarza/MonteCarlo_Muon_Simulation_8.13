@@ -1,0 +1,61 @@
+{
+  "reference": "early",
+  "pressure_correction": null,
+  "reference_scale": 0.8723550694133432,
+  "reference_scale_count_rel_se": 0.0230265649529252,
+  "stations": [
+    {
+      "station": "early",
+      "counts": 1886,
+      "live_s": 12247.490803,
+      "effective_s": 12247.490803,
+      "raw_live_hz": 0.15399072596470353,
+      "measured_hz": 0.15399072596470353,
+      "measured_95_hz": [
+        0.14711858863328078,
+        0.16110101798385423
+      ],
+      "independent_muon_hz": 0.1765229908829004,
+      "model_mc_se_hz": 0.0009091704034991619,
+      "reference_scaled_hz": 0.15399072596470353,
+      "residual_hz": 0.0,
+      "measured_ratio": 1.0,
+      "predicted_ratio": 1.0
+    },
+    {
+      "station": "late",
+      "counts": 1926,
+      "live_s": 12248.374599,
+      "effective_s": 12248.374599,
+      "raw_live_hz": 0.1572453540208711,
+      "measured_hz": 0.1572453540208711,
+      "measured_95_hz": [
+        0.15030040246223272,
+        0.16442842397865762
+      ],
+      "independent_muon_hz": 0.1765229908829004,
+      "model_mc_se_hz": 0.0009091704034991619,
+      "reference_scaled_hz": 0.15399072596470353,
+      "residual_hz": 0.0032546280561675522,
+      "measured_ratio": 1.0211352212010063,
+      "predicted_ratio": 1.0,
+      "ratio_ci95": [
+        0.9578169325739776,
+        1.088651019457837
+      ],
+      "ratio_mc_se": 0.0,
+      "scaled_stat_and_mc_se_hz": 0.003545877453574351,
+      "exact_conditional_p": 0.5276109741409215
+    }
+  ],
+  "absolute_gof": {
+    "deviance": 63.60741921588732,
+    "df": 2,
+    "asymptotic_p": 1.54107726403244e-14
+  },
+  "common_scale_profile_gof": {
+    "deviance": 0.4168534907220973,
+    "df": 1,
+    "asymptotic_p": 0.5185112814882948
+  }
+}

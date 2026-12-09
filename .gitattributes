@@ -1,0 +1,6 @@
+# Preserve file bytes for the archive checksums.
+* -text
+*.gz binary
+*.zip binary
+*.pdf binary
+*.png binary

@@ -1,0 +1,15 @@
+{
+  "vertical_above_1GeVc_m2_s_sr": 60.370718142583726,
+  "horizontal_all_cm2_min": 0.8023535312260929,
+  "vertical_all_m2_s_sr": 88.00716058112096,
+  "water_slope_per_cm": -0.0008552513844724088,
+  "water_published_slope_per_cm": -0.0009,
+  "water_published_reported_uncertainty": 2e-05,
+  "water_ratio_320_over_496": 1.1509572599006037,
+  "water_slope_relative_discrepancy": -0.04972068391954576,
+  "roof_visible_hz": 0.18825194212739968,
+  "indoor_visible_hz": 0.1383496361673997,
+  "visible_ratio": 0.7349174441651787,
+  "manual_text_ratio": 0.7874015748031495,
+  "five_15cm_concrete_hypothesis": 0.8695292566866258
+}

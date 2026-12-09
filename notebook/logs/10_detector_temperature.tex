@@ -1,0 +1,81 @@
+\chapter{Board temperature, gain, and conditional spectrum checks}\label{log:board}
+\noindent\textbf{Experiment log file:} \path{logs/10_detector_temperature.tex}\par
+\subsection*{Objectives}
+Check whether measured board-temperature differences provide a simple explanation of the pulse-height changes, while preserving the distinction between board temperature, SiPM junction temperature, and atmospheric temperature.
+\subsection*{Procedure and apparatus}
+Stratify coincidence pulses by logged board temperature, compare spectra in a shared interval, and compare high-versus-low pulse odds within temperature strata. Keep these targeted diagnostics separate from the original four full-spectrum tests.
+\input{diagrams/analysis.tex}
+\noindent\textit{Diagram reconstructed from the recorded arrangement and manual; dimensions marked nominal were not measured for the uploaded pair.}
+
+\section{2026-12-04: Recover the gain mechanism and the temperature overlap}\label{entry:board_overlap}
+\entrymeta{logs/10_detector_temperature.tex}{reconstruction}
+
+\textbf{Original conditional-analysis date:} unrecorded. The 4 December audit reconstructs the temperature-by-pulse
+counts directly from raw events and matches the saved array. Board temperature is read from the BMP280 sensor,
+not measured at the SiPM junction. The manual explains that SiPM breakdown voltage depends on temperature;
+at fixed bias, overvoltage and gain can therefore change. Voltage is central because it is the measured spectrum
+and determines what an offline pulse cut keeps. There is no independent gain calibration or gain-versus-temperature
+curve for this pair in the supplied records.
+
+The bins are \(T_b<24\), [24,26), [26,28), [28,30), [30,32), and \(T_b\geq32\) degrees C.
+The plotted distributions count coincidence events, not elapsed hours. Early Baker has most coincidences in [28,30),
+whereas Junior Lab and late Baker both have most in [30,32). That overlap makes a targeted shared-temperature check possible.
+An equality of bin labels does not guarantee identical continuous temperature distributions within the bin.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\linewidth]{figures/board_temperature_check.pdf}
+\caption{Logged board-temperature distributions and the Junior Lab/late-Baker twelve-bin spectrum restricted to 30 <= board T < 32 C. Fractions and errors are conditional on the retained coincidence samples. Reconstructed 2026-12-04.}
+\end{figure}
+
+
+\section{2026-12-04: Repeat targeted shape and threshold checks within temperature strata}\label{entry:board_results}
+\entrymeta{logs/10_detector_temperature.tex}{reconstruction}
+\begin{center}
+\small
+\begin{tabular}{p{42mm}lrrr}
+\toprule
+Targeted comparison & Board interval & Count A & Count B & Unadjusted shape p \\
+\midrule
+Junior Lab vs late Baker & 30--32 C & 9,583 & 33,175 & 0.002277 \\
+Hayden vs early Baker & 28--30 C & 3,101 & 10,870 & 0.304044 \\
+\bottomrule
+\end{tabular}
+\end{center}
+At 30--32 C, Junior Lab has 9,583 coincidences, 3,812 at or above 40 mV (39.78 percent), and late Baker has
+33,175 coincidences, 13,140 at or above 40 mV (39.61 percent). Their twelve-bin test gives an unadjusted p of 0.002277.
+Thus similar high-pulse fractions do not imply the full shapes agree. The [28,30) Hayden/early-Baker check instead
+has p 0.304; a smaller retained sample and restricted overlap reduce its diagnostic power.
+
+A related coarse stratified diagnostic compares the odds of \(V\geq40\) mV versus \(V<40\) mV. For a stratum with
+counts \((a_+,a_-,b_+,b_-)\), use
+\[
+ \ell=\log\frac{a_+b_-}{a_-b_+},\qquad
+ \mathrm{Var}(\ell)\simeq\frac1{a_+}+\frac1{a_-}+\frac1{b_+}+\frac1{b_-}.
+\]
+Combine eligible strata by inverse variance in log odds, and exponentiate a normal 95 percent interval. Strata with zero
+cells are excluded in this documented estimator. It checks one chosen boundary, not the full voltage spectrum.
+\begin{center}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Comparison & Matched odds ratio & 95\% count interval & Strata \\
+\midrule
+Hayden / Baker & 1.0710 & [0.9941, 1.1538] & 3 \\
+Junior Lab / Baker & 1.0040 & [0.9614, 1.0484] & 4 \\
+Tilt / vertical Baker & 1.0669 & [0.9912, 1.1484] & 2 \\
+Late / early Baker & 1.0639 & [0.9630, 1.1754] & 3 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The conditional odds intervals all include one. These are exploratory targeted results and are not silently included in the
+four-comparison Holm family. They do not prove that temperature cannot change the shape. A broad board-temperature
+matching exercise cannot eliminate gain variation, different thermal coupling, unrecorded bias/threshold settings, or
+residual temperature differences inside the bins. It shows that a simple difference in the broad logged temperature
+range does not remove the Junior Lab contrast.
+
+The archived weather-conditional fit to a board-temperature rate coefficient is also imprecise: approximately
+\(-0.00026\ \mathrm{C^{-1}}\) with 95 percent interval [\(-0.01038\), \(0.00987\)]. That is a null-resolution statement,
+not a precise stability calibration. A separate exploratory voltage-axis rescaling of Baker can mimic some changes,
+but a fitted scale is not a measured gain shift and cannot uniquely identify the cause.

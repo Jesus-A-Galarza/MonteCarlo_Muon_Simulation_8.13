@@ -1,0 +1,10 @@
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=6mm,every node/.style={font=\small},
+ box/.style={draw=ink,rounded corners=2pt,fill=blue!4,align=center,text width=112mm,minimum height=8mm}]
+\node[box] (a) {Ground muon energy--angle source + paired detector geometry};
+\node[box,below=of a] (b) {Ray intersections with material boxes; ordered mass thickness};
+\node[box,below=of b] (c) {CSDA range inversion + nominal two-paddle deposition gate};
+\node[box,below=of c] (d) {Integrate accepted intensity; compare fitted runs and held-out tilt};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);
+\end{tikzpicture}
+\end{center}

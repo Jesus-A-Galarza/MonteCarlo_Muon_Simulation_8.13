@@ -1,0 +1,326 @@
+{
+  "version": 1,
+  "title": "Baker House \u00b7 residential wing",
+  "description": "Local rectangular approximation of one stack of six residential levels; dining wing, wave perimeter and adjacent wings omitted. Sensitivity revision: all residential floors changed from 15 to 20 cm (assumed).",
+  "sources": [
+    "MIT 8.13 CosmicWatch manual (2024), sections 4.2, 5.2-5.3.",
+    "https://getd.libs.uga.edu/pdfs/holder_paula_j_200208_mhp.pdf",
+    "https://openscholar.uga.edu/record/9876?ln=en&v=pdf",
+    "https://mit81.com/baker/doku.php?id=building_w7%3Arenovations",
+    "https://listart.mit.edu/art-artists/baker-house-1949",
+    "https://web.mit.edu/facilities/construction/completed/baker.html",
+    "https://mit81.com/baker/lib/exe/fetch.php?media=building_w7%3Aabercrombie_web.pdf",
+    "https://ist.mit.edu/sites/default/files/documents/public-map.pdf"
+  ],
+  "detector": {
+    "orientation": "vertical",
+    "face_cm": [
+      5,
+      5
+    ],
+    "thickness_cm": 1,
+    "separation_cm": 3,
+    "offset_cm": [
+      0,
+      0
+    ],
+    "threshold_mev": 0.25,
+    "efficiency": [
+      1,
+      1
+    ]
+  },
+  "detector_basis": "Face and thickness verified from manual. Separation (active center to center), efficiency, and MIP-equivalent threshold assumed. Measure these on the actual pair.",
+  "source": {
+    "soft_scale": 1.0
+  },
+  "materials": {
+    "brick": {
+      "density_g_cm3": 1.8
+    },
+    "concrete": {
+      "density_g_cm3": 2.3
+    },
+    "reinforced_concrete": {
+      "density_g_cm3": 2.41148
+    }
+  },
+  "solids": [
+    {
+      "id": "floor_2",
+      "kind": "floor",
+      "center_m": [
+        0,
+        0,
+        2.7432
+      ],
+      "size_m": [
+        30,
+        20,
+        0.2
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "reinforced_concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "floor_3",
+      "kind": "floor",
+      "center_m": [
+        0,
+        0,
+        5.4864
+      ],
+      "size_m": [
+        30,
+        20,
+        0.2
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "reinforced_concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "floor_4",
+      "kind": "floor",
+      "center_m": [
+        0,
+        0,
+        8.2296
+      ],
+      "size_m": [
+        30,
+        20,
+        0.2
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "reinforced_concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "floor_5",
+      "kind": "floor",
+      "center_m": [
+        0,
+        0,
+        10.9728
+      ],
+      "size_m": [
+        30,
+        20,
+        0.2
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "reinforced_concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "floor_6",
+      "kind": "floor",
+      "center_m": [
+        0,
+        0,
+        13.716
+      ],
+      "size_m": [
+        30,
+        20,
+        0.2
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "reinforced_concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "roof",
+      "kind": "roof",
+      "center_m": [
+        0,
+        0,
+        16.4592
+      ],
+      "size_m": [
+        30,
+        20,
+        0.15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "brick_facade",
+      "kind": "wall",
+      "center_m": [
+        -15,
+        0,
+        8.2296
+      ],
+      "size_m": [
+        0.25,
+        20,
+        16.4592
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "brick",
+      "status": "assumed",
+      "source": "Brick facing verified; footprint, thickness and modeled wall position assumed."
+    }
+  ],
+  "positions": {
+    "upper": {
+      "xyz_m": [
+        0,
+        0,
+        14.616
+      ],
+      "hours": 24,
+      "status": "assumed",
+      "note": "Upper scintillator midplane, local coordinates. Proposed position only."
+    },
+    "middle": {
+      "xyz_m": [
+        0,
+        0,
+        9.1296
+      ],
+      "hours": 24,
+      "status": "assumed",
+      "note": "Upper scintillator midplane, local coordinates. Proposed position only."
+    },
+    "lower": {
+      "xyz_m": [
+        0,
+        0,
+        0.9
+      ],
+      "hours": 24,
+      "status": "assumed",
+      "note": "Upper scintillator midplane, local coordinates. Proposed position only."
+    }
+  },
+  "uncertainties": [
+    {
+      "paths": [
+        "/materials/brick/density_g_cm3"
+      ],
+      "uniform": [
+        1.5,
+        2.1
+      ],
+      "status": "assumed",
+      "source": "Exploratory table-material bulk-density range, not a posterior."
+    },
+    {
+      "paths": [
+        "/materials/concrete/density_g_cm3"
+      ],
+      "uniform": [
+        2.1,
+        2.5
+      ],
+      "status": "assumed",
+      "source": "Exploratory table-material bulk-density range, not a posterior."
+    },
+    {
+      "paths": [
+        "/materials/reinforced_concrete/density_g_cm3"
+      ],
+      "uniform": [
+        2.25,
+        2.6
+      ],
+      "status": "assumed",
+      "source": "Exploratory table-material bulk-density range, not a posterior."
+    },
+    {
+      "paths": [
+        "/solids/0/size_m/2",
+        "/solids/1/size_m/2",
+        "/solids/2/size_m/2",
+        "/solids/3/size_m/2",
+        "/solids/4/size_m/2"
+      ],
+      "uniform": [
+        0.1,
+        0.22
+      ],
+      "status": "assumed",
+      "source": "Same sampled thickness for this family; split paths into separate entries for independent errors."
+    },
+    {
+      "paths": [
+        "/solids/5/size_m/2"
+      ],
+      "uniform": [
+        0.08,
+        0.22
+      ],
+      "status": "assumed",
+      "source": "Same sampled thickness for this family; split paths into separate entries for independent errors."
+    }
+  ],
+  "verified": [
+    "Six residential stories, serpentine plan and brick facade, MIT List Visual Arts Center."
+  ],
+  "unknown": [
+    "Selected bay, footprint, separation of first floor/roof from typical residential spacing, beam positions, slab and roof thickness, rebar, roof assembly, dining wing.",
+    "Confirm the reported 9 ft residential pitch from the original Holder page or a current structural section."
+  ],
+  "plan_envelope": {
+    "status": "estimated",
+    "map_x_span_m": 109.7,
+    "map_y_span_m": 37.9,
+    "reading_allowance_m": 3,
+    "source": "https://ist.mit.edu/sites/default/files/documents/public-map.pdf",
+    "method": "Measure labeled gray footprint bounding box on FIS campus map (2024-12-16). Scale bar is 500 ft. Map-axis spans include any wings and courtyards; local test solids do not fill this envelope."
+  },
+  "parameter_evidence": {
+    "solid.size_m.x_y": "Assumed local bay extent or wall width; public outer envelope recorded separately.",
+    "solid.size_m.z": "Assumed; no measured local slab, roof, wall or beam thickness.",
+    "solid.center_m.z": "Estimated from a provisional 9 ft residential pitch retained from earlier research notes. Ground and roof elevations are assumed. Confirm from a structural section.",
+    "solid.center_m.x_y_and_rotation_deg": "Assumed local coordinates in a hypothetical stack.",
+    "positions.xyz_m": "Assumed until field survey.",
+    "materials.density_g_cm3": "Reference or proxy; no MIT-site specimen measured.",
+    "detector.face_cm_and_thickness_cm": "Verified nominal manual dimensions.",
+    "detector.other": "Assumed unless recorded in the run log."
+  },
+  "research_review": "17 November 2026. Holder PDF unavailable in final review. The 9 ft pitch is a provisional estimate from earlier research notes. Verify with an authorized section. The 1996 feasibility-study survey and appendix were located by title but could not be inspected.",
+  "estimated": [
+    "Provisional 9 ft residential pitch, concrete/masonry description and service-route beams retained from earlier Holder research notes. Confirm with the thesis or a local structural section."
+  ]
+}

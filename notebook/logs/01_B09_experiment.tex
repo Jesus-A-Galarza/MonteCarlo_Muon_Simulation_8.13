@@ -1,0 +1,133 @@
+\chapter{Baker sixth floor: first vertical run}\label{log:B09}
+\noindent\textbf{Experiment log file:} \path{logs/01_B09_experiment.tex}\par
+\subsection*{Objectives}
+Establish the early vertical Baker reference for later site and repeat comparisons.
+\subsection*{Procedure and apparatus}
+The retained arrangement uses the pair in coincidence mode with one logging stream. The nominal telescope normal is vertical for this run. Read elapsed timestamps, coincidence flags, peak-voltage estimates, board temperature/pressure, and recorded dead time. The figure shows the apparatus type; the actual active spacing and instrument settings were not logged.
+\input{diagrams/apparatus.tex}
+\noindent\textit{Diagram reconstructed from the recorded arrangement and manual; dimensions marked nominal were not measured for the uploaded pair.}
+
+\section{2026-11-09: Acquire the B09 stream and preserve its metadata}\label{entry:B09:acquisition}
+\entrymeta{logs/01_B09_experiment.tex}{acquisition date; entry reconstructed 2026-12-04}
+\textbf{Acquisition start:} 2026-11-09T16:30:00-05:00\par
+\textbf{End inferred from elapsed time:} 2026-11-10T12:41:19.334000-05:00\par
+\textbf{Original analysis date:} unrecorded. \textbf{Entry written:} 2026-12-04.\par
+\textbf{Raw file in repository:} \path{data/raw/Baker_1630_11_10_2026.txt.gz}\par
+\textbf{Analysis alias:} \path{Baker_1630_11_9_2026.txt}\par
+\textbf{SHA-256:} {\scriptsize\ttfamily\seqsplit{cea7b4b7d3b8efa4ad043c0b3060f33656fbeebb790c374fa24878b10f28dde5}}\par
+The acquisition date is assigned from the corrected user manifest. The device's own launch-calendar header is
+\texttt{1/1/2019}. The final elapsed timestamp, rather than the calendar text, sets the duration. No contemporaneous note
+records a stop-button time, LED behavior, handling disturbance, cable change, or apparatus photograph for this run.
+The retrospective audit therefore records only what can be recovered from the file and supplied location metadata.
+
+
+\section{2026-12-04: Audit B09 continuity, counts, and logged busy time}\label{entry:B09:audit}
+\entrymeta{logs/01_B09_experiment.tex}{reconstruction}
+The replay checks that event numbers begin at one and increase by one, elapsed timestamps never decrease,
+coincidence flags are binary, dead times are nonnegative, all numerical fields used are finite, and there is one logging ID.
+The stream passed these checks. That establishes a consistent saved stream; it does not prove that there was no unlogged
+power interruption before its first event, nor that the partner detector was always live.
+\begin{center}
+\small
+\begin{tabular}{p{43mm}p{39mm}p{63mm}}
+\toprule
+Quantity & Recovered value & Uncertainty / interpretation \\
+\midrule
+All logged triggers & 255,631 & count; Poisson model used for rates \\
+Flagged coincidences & 11,204 & count; standard deviation 105.8 \\
+Elapsed wall duration & 72,679.334 s & 1 ms output precision; clock accuracy uncalibrated \\
+Sum of all trigger dead times & 4,087.975532 s & logging detector only \\
+Live exposure & 68,591.358468 s & wall duration minus all-trigger busy time \\
+Logging live fraction & 94.375\% & does not establish partner live fraction \\
+Largest gap between triggers & 4.185 s & no gap above 60 s acceptance limit \\
+Coincidence median pulse & 36.555 mV & gain systematic unknown \\
+Board temperature range & 23.54--29.62 C & BMP280 sensor; calibration unknown \\
+Board pressure range & 1,006.29--1,011.07 hPa & sensor accuracy not established \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first logged trigger occurs 95 ms after the boot-relative origin. The retained reduction counts wall exposure from that origin to the last timestamp, matching the original reduction. Dropping the small leading interval would change this run's rate by less than 0.0001\%.
+
+The recording warms from 23.54 C to 29.62 C at the board sensor. That rise makes warm-up a possible detector-response covariate. The early Baker mean atmospheric pressure is similar to Hayden, making their direct comparison useful before pooling the higher-pressure late Baker run.
+
+Decision supported by these observations: Retain this run as one Baker reference, inspect warm-up exclusions, and compare it with the later Baker repeat before pooling.
+
+\section{2026-12-04: Reconstruct B09 raw monitoring and numerical excerpts}\label{entry:B09:rawplots}
+\entrymeta{logs/01_B09_experiment.tex}{reconstruction}
+The following table gives actual saved event rows, including noncoincident triggers. The full eight-row excerpt is \path{data/B09_raw_excerpt.csv}.
+\begin{center}
+\small
+\begin{tabular}{rrrrrr}
+\toprule
+Event & Elapsed ms & Peak mV & Board C & Dead time us & Coinc. \\
+\midrule
+1 & 95 & 39.45 & 23.54 & 47,973 & 0 \\
+2 & 986 & 51.64 & 23.55 & 54,256 & 0 \\
+3 & 1,249 & 15.17 & 23.55 & 1,851 & 0 \\
+4 & 1,768 & 6.44 & 23.55 & 49,818 & 0 \\
+5 & 1,855 & 16.21 & 23.55 & 1,847 & 0 \\
+6 & 2,094 & 11.96 & 23.55 & 1,849 & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The plots show the uncorrected coincidence rate in one-hour bins, the all-trigger rate, and the logged board
+temperature and pressure. Each point's counting error is \(\sqrt{N}/L\), conditional on the reconstructed live exposure.
+Board-sensor traces are thinned for display; the reduction uses all events for dead-time sums.
+These figures were generated on 4 December. Their time axes refer to acquisition, not to the figure-creation date.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\linewidth]{figures/B09_raw_monitoring.pdf}
+\caption{B09: raw monitoring reconstructed on 2026-12-04 from the original event stream. Rate bars are one counting standard deviation. Sensor calibration uncertainties are unavailable.}
+\end{figure}
+
+
+\section{2026-12-04: Reduce B09 to rates and the pulse-height distribution}\label{entry:B09:reduce}
+\entrymeta{logs/01_B09_experiment.tex}{reconstruction}
+\begin{center}
+\small
+\begin{tabular}{p{43mm}p{49mm}p{53mm}}
+\toprule
+Estimator & Value (Hz unless noted) & Uncertainty convention \\
+\midrule
+Wall-normalized & 0.154157 & not used for site inference \\
+Live-time raw & 0.163344 $\pm$ 0.001543 & one counting standard deviation \\
+Pressure only & 0.162736 & fixed adopted pressure coefficient \\
+Pressure + atmospheric T & 0.161967 $\pm$ 0.001530 & fixed adopted coefficients and proxy \\
+Standardized exposure & 69,174.531 s & effective exposure; not extra clock time \\
+\bottomrule
+\end{tabular}
+\end{center}
+The common weather construction is recorded in \hyperref[log:weather]{the environmental log}. The total standardization changes this run's raw live-time rate by -0.843\%. It changes exposure, not the counted events. The two raw/calibrated-looking ADC columns must not be combined
+as two detector amplitudes; the retained pulse histogram uses the logging detector's \texttt{SiPM[mV]} field.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\linewidth]{figures/B09_reduction.pdf}
+\caption{B09: hourly raw and weather-standardized rates, with one-standard-deviation counting bars, and the coincidence pulse-height histogram. All figures reconstructed 2026-12-04.}
+\end{figure}
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Pulse interval (mV) & Coincidences & Poisson count SD \\
+\midrule
+<10 & 411 & 20.3 \\
+10--15 & 492 & 22.2 \\
+15--20 & 344 & 18.5 \\
+20--25 & 774 & 27.8 \\
+25--30 & 1,182 & 34.4 \\
+30--35 & 1,691 & 41.1 \\
+35--40 & 1,893 & 43.5 \\
+40--50 & 1,856 & 43.1 \\
+50--60 & 1,065 & 32.6 \\
+60--80 & 789 & 28.1 \\
+80--100 & 321 & 17.9 \\
+$\geq100$ & 386 & 19.6 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The histogram intervals include the lower boundary and exclude the upper boundary; the final interval is open-ended. Counts sum to 11,204. No pulse-height selection is applied to the inclusive coincidence rate. For this stream the logged coincidence pulse range is 5.89--416.46 mV. No coincidence row reaches code 1023 in either ADC column in this audit; that check does not calibrate linearity or exclude other response distortions.
+
+Saved audit paths: \path{data/B09_five_minute_raw.csv}, \path{data/B09_hourly_audit.csv}, and \path{data/B09_pulse_counts.csv}.

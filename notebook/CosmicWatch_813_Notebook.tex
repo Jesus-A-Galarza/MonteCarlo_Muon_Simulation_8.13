@@ -1,0 +1,148 @@
+\documentclass[11pt,letterpaper,oneside]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.78in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,longtable,array}
+\usepackage{xcolor,microtype,enumitem,seqsplit}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{listings,fancyhdr,titlesec,float}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,urlcolor=blue!55!black,bookmarksopen=true,bookmarksnumbered=true,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{163C52}
+\definecolor{paperblue}{HTML}{EAF0F3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{3em}
+\widowpenalty=10000
+\clubpenalty=10000
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+\titleformat{\chapter}[display]{\normalfont\LARGE\bfseries\color{ink}}{Experiment log \thechapter}{5pt}{\LARGE}
+\titlespacing*{\chapter}{0pt}{-18pt}{14pt}
+\titleformat{\section}{\large\bfseries\color{ink}}{\thesection}{.65em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{15pt}{6pt}
+\renewcommand{\arraystretch}{1.16}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small CosmicWatch \textbar\ MIT 8.13 experiment record}
+\fancyhead[R]{\small Retrospective: 2026-12-04}
+\fancyfoot[L]{\footnotesize Acquisition dates and entry dates are distinguished}
+\fancyfoot[R]{\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[L]{\small CosmicWatch \textbar\ MIT 8.13 experiment record}\fancyhead[R]{\small Retrospective: 2026-12-04}\fancyfoot[R]{\thepage}}
+\lstset{basicstyle=\ttfamily\footnotesize,breaklines=true,columns=fullflexible,keepspaces=true,
+ backgroundcolor=\color{paperblue},frame=single,rulecolor=\color{paperblue},showstringspaces=false}
+\newcommand{\entrymeta}[2]{\noindent{\footnotesize\color{ink}Source log: \path{#1}\quad\textbar\quad Status: #2}\par\smallskip}
+\hypersetup{pdftitle={CosmicWatch MIT 8.13 Experiment Notebook},pdfauthor={CosmicWatch project; AI-assisted retrospective reconstruction},pdfsubject={Dated experiment logs, raw data, calculations, uncertainty, and reproducibility}}
+\begin{document}
+\begin{titlepage}
+\color{ink}
+{\Large MIT 8.13 Junior Laboratory\par}
+\vspace{22mm}
+{\Huge\bfseries CosmicWatch\par}
+\vspace{4mm}
+{\LARGE Experiment and analysis notebook\par}
+\vspace{11mm}
+{\large Five measurement streams at Baker, Hayden, and Junior Lab\par}
+\vspace{4mm}
+{\large Acquisition: 9--20 November 2026\par}
+{\large Reconstruction and audit: 4 December 2026\par}
+{\normalsize Repository edition, 9 December 2026\par}
+\vspace{17mm}
+\color{black}
+\textbf{Record status}\par
+This is an evidence-based retrospective reconstruction. It preserves the actual event files' identities, the corrected
+acquisition dates, the saved analysis process, numerical checks, failed model predictions, and uncertainty limitations.
+Historical analysis dates that were not recorded are not invented. Entries explicitly identify their acquisition date,
+source-stated historical checkpoint, or present reconstruction date.
+\vfill
+The linked contents and dated entry register point to separate experiment-log source files.
+Raw-variable plots in this reconstruction were made on 4 December; no live-acquisition plots or original signatures
+were supplied. The five original event streams are included as compressed files in \path{data/raw/}.
+The repository manifest records the run dates and SHA-256 hashes.
+\end{titlepage}
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\chapter*{Dated entry register}
+\addcontentsline{toc}{chapter}{Dated entry register}
+Each linked title opens its entry in this PDF. The source-file column identifies its editable LaTeX log.
+An acquisition-date heading does not claim the reconstructed narrative was written on that date. Source-stated
+12/17 November research and verification checkpoints are explicitly identified; other analysis entries are dated 4 December.
+\begin{longtable}{p{21mm}p{69mm}p{48mm}r}
+\toprule Date & Descriptive entry / link & Log source file & Page \\ \midrule\endhead
+2026-11-09 & \hyperref[entry:B09:acquisition]{Acquire the B09 stream and preserve its metadata} & {\scriptsize\path{logs/01_B09_experiment.tex}} & \pageref{entry:B09:acquisition} \\
+2026-11-11 & \hyperref[entry:H11:acquisition]{Acquire the H11 stream and preserve its metadata} & {\scriptsize\path{logs/02_H11_experiment.tex}} & \pageref{entry:H11:acquisition} \\
+2026-11-12 & \hyperref[entry:B12:acquisition]{Acquire the B12 stream and preserve its metadata} & {\scriptsize\path{logs/03_B12_experiment.tex}} & \pageref{entry:B12:acquisition} \\
+2026-11-12 & \hyperref[entry:buildings]{Document the original geometry research and provisional building sections} & {\scriptsize\path{logs/06_transport_and_validation.tex}} & \pageref{entry:buildings} \\
+2026-11-13 & \hyperref[entry:J13:acquisition]{Acquire the J13 stream and preserve its metadata} & {\scriptsize\path{logs/04_J13_experiment.tex}} & \pageref{entry:J13:acquisition} \\
+2026-11-17 & \hyperref[entry:B17:acquisition]{Acquire the B17 stream and preserve its metadata} & {\scriptsize\path{logs/05_B17_experiment.tex}} & \pageref{entry:B17:acquisition} \\
+2026-11-17 & \hyperref[entry:verification]{Archive the numerical verification and external benchmark checks} & {\scriptsize\path{logs/06_transport_and_validation.tex}} & \pageref{entry:verification} \\
+2026-12-04 & \hyperref[entry:provenance]{How this retrospective notebook is dated} & {\scriptsize\path{logs/00_campaign_setup.tex}} & \pageref{entry:provenance} \\
+2026-12-04 & \hyperref[entry:ledger]{Recover the acquisition ledger and original files} & {\scriptsize\path{logs/00_campaign_setup.tex}} & \pageref{entry:ledger} \\
+2026-12-04 & \hyperref[entry:datefix]{Preserve the first-Baker date correction} & {\scriptsize\path{logs/00_campaign_setup.tex}} & \pageref{entry:datefix} \\
+2026-12-04 & \hyperref[entry:fields]{Record the data fields and unresolved apparatus settings} & {\scriptsize\path{logs/00_campaign_setup.tex}} & \pageref{entry:fields} \\
+2026-12-04 & \hyperref[entry:B09:audit]{Audit B09 continuity, counts, and logged busy time} & {\scriptsize\path{logs/01_B09_experiment.tex}} & \pageref{entry:B09:audit} \\
+2026-12-04 & \hyperref[entry:B09:rawplots]{Reconstruct B09 raw monitoring and numerical excerpts} & {\scriptsize\path{logs/01_B09_experiment.tex}} & \pageref{entry:B09:rawplots} \\
+2026-12-04 & \hyperref[entry:B09:reduce]{Reduce B09 to rates and the pulse-height distribution} & {\scriptsize\path{logs/01_B09_experiment.tex}} & \pageref{entry:B09:reduce} \\
+2026-12-04 & \hyperref[entry:H11:audit]{Audit H11 continuity, counts, and logged busy time} & {\scriptsize\path{logs/02_H11_experiment.tex}} & \pageref{entry:H11:audit} \\
+2026-12-04 & \hyperref[entry:H11:rawplots]{Reconstruct H11 raw monitoring and numerical excerpts} & {\scriptsize\path{logs/02_H11_experiment.tex}} & \pageref{entry:H11:rawplots} \\
+2026-12-04 & \hyperref[entry:H11:reduce]{Reduce H11 to rates and the pulse-height distribution} & {\scriptsize\path{logs/02_H11_experiment.tex}} & \pageref{entry:H11:reduce} \\
+2026-12-04 & \hyperref[entry:B12:audit]{Audit B12 continuity, counts, and logged busy time} & {\scriptsize\path{logs/03_B12_experiment.tex}} & \pageref{entry:B12:audit} \\
+2026-12-04 & \hyperref[entry:B12:rawplots]{Reconstruct B12 raw monitoring and numerical excerpts} & {\scriptsize\path{logs/03_B12_experiment.tex}} & \pageref{entry:B12:rawplots} \\
+2026-12-04 & \hyperref[entry:B12:reduce]{Reduce B12 to rates and the pulse-height distribution} & {\scriptsize\path{logs/03_B12_experiment.tex}} & \pageref{entry:B12:reduce} \\
+2026-12-04 & \hyperref[entry:J13:audit]{Audit J13 continuity, counts, and logged busy time} & {\scriptsize\path{logs/04_J13_experiment.tex}} & \pageref{entry:J13:audit} \\
+2026-12-04 & \hyperref[entry:J13:rawplots]{Reconstruct J13 raw monitoring and numerical excerpts} & {\scriptsize\path{logs/04_J13_experiment.tex}} & \pageref{entry:J13:rawplots} \\
+2026-12-04 & \hyperref[entry:J13:reduce]{Reduce J13 to rates and the pulse-height distribution} & {\scriptsize\path{logs/04_J13_experiment.tex}} & \pageref{entry:J13:reduce} \\
+2026-12-04 & \hyperref[entry:B17:audit]{Audit B17 continuity, counts, and logged busy time} & {\scriptsize\path{logs/05_B17_experiment.tex}} & \pageref{entry:B17:audit} \\
+2026-12-04 & \hyperref[entry:B17:rawplots]{Reconstruct B17 raw monitoring and numerical excerpts} & {\scriptsize\path{logs/05_B17_experiment.tex}} & \pageref{entry:B17:rawplots} \\
+2026-12-04 & \hyperref[entry:B17:reduce]{Reduce B17 to rates and the pulse-height distribution} & {\scriptsize\path{logs/05_B17_experiment.tex}} & \pageref{entry:B17:reduce} \\
+2026-12-04 & \hyperref[entry:source]{Recover the implemented ground muon source and angular convention} & {\scriptsize\path{logs/06_transport_and_validation.tex}} & \pageref{entry:source} \\
+2026-12-04 & \hyperref[entry:transmission]{Recover the geometric integral, material propagation, and transmission estimator} & {\scriptsize\path{logs/06_transport_and_validation.tex}} & \pageref{entry:transmission} \\
+2026-12-04 & \hyperref[entry:planning]{Record the pilot reduction, planning counts, and unrealized acquisition plan} & {\scriptsize\path{logs/06_transport_and_validation.tex}} & \pageref{entry:planning} \\
+2026-12-04 & \hyperref[entry:livetime]{Reconstruct the counting likelihood and all-trigger dead-time correction} & {\scriptsize\path{logs/07_weather_and_live_time.tex}} & \pageref{entry:livetime} \\
+2026-12-04 & \hyperref[entry:weather_sources]{Trace the pressure and atmospheric-temperature sources} & {\scriptsize\path{logs/07_weather_and_live_time.tex}} & \pageref{entry:weather_sources} \\
+2026-12-04 & \hyperref[entry:weather_math]{Recover the temperature integral and standardized exposure} & {\scriptsize\path{logs/07_weather_and_live_time.tex}} & \pageref{entry:weather_math} \\
+2026-12-04 & \hyperref[entry:weather_results]{Check the Baker repeat and the remaining site differences} & {\scriptsize\path{logs/07_weather_and_live_time.tex}} & \pageref{entry:weather_results} \\
+2026-12-04 & \hyperref[entry:weather_robustness]{Test environmental sensitivity without claiming zero environmental effect} & {\scriptsize\path{logs/07_weather_and_live_time.tex}} & \pageref{entry:weather_robustness} \\
+2026-12-04 & \hyperref[entry:pressure_discrepancy]{Resolve the 1004 hPa versus 1010.6 hPa pressure discrepancy} & {\scriptsize\path{logs/07_weather_and_live_time.tex}} & \pageref{entry:pressure_discrepancy} \\
+2026-12-04 & \hyperref[entry:initial_mismatch]{Preserve the original forward-model mismatch and normalization choice} & {\scriptsize\path{logs/08_overburden_fits.tex}} & \pageref{entry:initial_mismatch} \\
+2026-12-04 & \hyperref[entry:roof_procedure]{Recover the roof scan and inversion procedure} & {\scriptsize\path{logs/08_overburden_fits.tex}} & \pageref{entry:roof_procedure} \\
+2026-12-04 & \hyperref[entry:roof_results]{Record the fitted vertical results and their scope} & {\scriptsize\path{logs/08_overburden_fits.tex}} & \pageref{entry:roof_results} \\
+2026-12-04 & \hyperref[entry:roof_degeneracy]{Test normalization, spacing, and composition degeneracies} & {\scriptsize\path{logs/08_overburden_fits.tex}} & \pageref{entry:roof_degeneracy} \\
+2026-12-04 & \hyperref[entry:roof_holdout]{Evaluate the held-out tilt without retuning the vertical fit} & {\scriptsize\path{logs/08_overburden_fits.tex}} & \pageref{entry:roof_holdout} \\
+2026-12-04 & \hyperref[entry:pulse_bins]{Recover the inclusive voltage bins and audit all pulse counts} & {\scriptsize\path{logs/09_pulse_spectra.tex}} & \pageref{entry:pulse_bins} \\
+2026-12-04 & \hyperref[entry:deficit]{Locate the Hayden deficit and reconstruct the 76 percent estimator} & {\scriptsize\path{logs/09_pulse_spectra.tex}} & \pageref{entry:deficit} \\
+2026-12-04 & \hyperref[entry:holm]{Test full-spectrum shape differences and apply Holm adjustment} & {\scriptsize\path{logs/09_pulse_spectra.tex}} & \pageref{entry:holm} \\
+2026-12-04 & \hyperref[entry:board_overlap]{Recover the gain mechanism and the temperature overlap} & {\scriptsize\path{logs/10_detector_temperature.tex}} & \pageref{entry:board_overlap} \\
+2026-12-04 & \hyperref[entry:board_results]{Repeat targeted shape and threshold checks within temperature strata} & {\scriptsize\path{logs/10_detector_temperature.tex}} & \pageref{entry:board_results} \\
+2026-12-04 & \hyperref[entry:chord_difference]{Document what actually changes between the transport and chord calculations} & {\scriptsize\path{logs/11_tilt_response.tex}} & \pageref{entry:chord_difference} \\
+2026-12-04 & \hyperref[entry:transfer]{Recover the pulse-spectrum transfer and its normalization} & {\scriptsize\path{logs/11_tilt_response.tex}} & \pageref{entry:transfer} \\
+2026-12-04 & \hyperref[entry:tilt_results]{Compare held-out shape agreement with the unresolved rate mismatch} & {\scriptsize\path{logs/11_tilt_response.tex}} & \pageref{entry:tilt_results} \\
+2026-12-04 & \hyperref[entry:maps]{Recover finite-area maps, slab openings, and paired geometry revisions} & {\scriptsize\path{logs/12_scenario_studies.tex}} & \pageref{entry:maps} \\
+2026-12-04 & \hyperref[entry:external_mesh]{Record the public 3D-mesh sightline exploration and its limits} & {\scriptsize\path{logs/12_scenario_studies.tex}} & \pageref{entry:external_mesh} \\
+2026-12-04 & \hyperref[entry:uncertainties]{Separate quantified errors from unresolved systematic effects} & {\scriptsize\path{logs/13_reproducibility_and_uncertainties.tex}} & \pageref{entry:uncertainties} \\
+2026-12-04 & \hyperref[entry:replay]{Audit the reconstruction and replay the preserved analysis} & {\scriptsize\path{logs/13_reproducibility_and_uncertainties.tex}} & \pageref{entry:replay} \\
+2026-12-04 & \hyperref[entry:fileindex]{Index the analysis records and preserve corrections} & {\scriptsize\path{logs/13_reproducibility_and_uncertainties.tex}} & \pageref{entry:fileindex} \\
+2026-12-04 & \hyperref[entry:sources]{Record external sources used by the process} & {\scriptsize\path{logs/13_reproducibility_and_uncertainties.tex}} & \pageref{entry:sources} \\
+\bottomrule
+\end{longtable}
+\clearpage
+\pagenumbering{arabic}
+\input{logs/00_campaign_setup.tex}
+\input{logs/01_B09_experiment.tex}
+\input{logs/02_H11_experiment.tex}
+\input{logs/03_B12_experiment.tex}
+\input{logs/04_J13_experiment.tex}
+\input{logs/05_B17_experiment.tex}
+\input{logs/06_transport_and_validation.tex}
+\input{logs/07_weather_and_live_time.tex}
+\input{logs/08_overburden_fits.tex}
+\input{logs/09_pulse_spectra.tex}
+\input{logs/10_detector_temperature.tex}
+\input{logs/11_tilt_response.tex}
+\input{logs/12_scenario_studies.tex}
+\input{logs/13_reproducibility_and_uncertainties.tex}
+\end{document}

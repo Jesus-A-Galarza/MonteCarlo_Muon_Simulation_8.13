@@ -1,0 +1,15 @@
+\begin{center}
+\begin{tikzpicture}[>=Stealth, node distance=7mm, every node/.style={font=\small},
+ box/.style={draw=ink,rounded corners=2pt,fill=blue!4,align=center,minimum height=8mm,text width=41mm}]
+\node[box] (sky) {Cosmic-ray field\\building material overhead};
+\node[box,below=of sky] (a) {Scintillator A + SiPM\\nominal $5\times5\times1$ cm};
+\node[box,below=of a] (b) {Scintillator B + SiPM\\nominal centers $D=3$ cm};
+\node[box,right=14mm of a] (elec) {Gain channels / ADC\\logging detector};
+\node[box,below=of elec] (coinc) {RJ45 coincidence input\\flag and elapsed clock};
+\node[box,below=of coinc] (data) {Event file\\pulse height, time, dead time};
+\draw[->] (sky)--(a); \draw[->] (a)--(b);
+\draw[->] (a)--(elec); \draw[->] (b)--(coinc);
+\draw[->] (elec)--(coinc); \draw[->] (coinc)--(data);
+\node[align=center,font=\footnotesize,below=7mm of b,text width=41mm] {Physical order / logging identity\\not independently surveyed};
+\end{tikzpicture}
+\end{center}

@@ -1,0 +1,118 @@
+\chapter{Tilted-run response: transport and chord models}\label{log:tilt}
+\noindent\textbf{Experiment log file:} \path{logs/11_tilt_response.tex}\par
+\subsection*{Objectives}
+Separate the angular prediction for the total coincidence rate from the prediction for which pulse heights occur after changing the telescope orientation, using the existing tilted run as the comparison.
+\subsection*{Procedure and apparatus}
+Retain the vertically fitted transport prediction. For a separate response approximation, sample paths through the two scintillators with a cos-squared angular source, convert chord length to a broad pulse model calibrated on vertical Baker, and transfer the measured vertical pulse fractions to tilt.
+\input{diagrams/model.tex}
+\noindent\textit{Diagram reconstructed from the recorded arrangement and manual; dimensions marked nominal were not measured for the uploaded pair.}
+
+\section{2026-12-04: Document what actually changes between the transport and chord calculations}\label{entry:chord_difference}
+\entrymeta{logs/11_tilt_response.tex}{reconstruction}
+
+\textbf{Original chord-fit execution date:} not recovered. The saved twelve-component transfer output is preserved in
+\path{data/archived_tilt_transfer.csv}. The archived descriptions and outputs establish the method and nominal numerical
+results, but the original smooth-kernel fitting executable, fitted kernel coefficients, and seed-by-seed chord output
+were not recovered. The 4 December audit therefore verifies the saved vector and its comparison with data; it does not
+claim a fresh reproduction of the original kernel fit or its Monte Carlo standard error.
+
+The transport model propagates an energy-dependent muon source through explicit building materials using CSDA ranges.
+Its detector gate is a nominal mean-deposition cut. It predicts an inclusive coincidence rate without a calibrated mV spectrum.
+Both vertical and tilted poses can be calculated with it.
+
+The separate chord-response calculation instead emphasizes the path length \(L\) inside a scintillator and its mapping
+to voltage. It uses a simplified local angular intensity proportional to \(\cos^2\theta\), geometrical pair acceptance,
+and nominal \(2.2\ \mathrm{MeV\,cm^{-1}}\) deposition for its gate. A broad empirical voltage-per-length variable \(k\)
+gives \(V\simeq kL\). A smooth mixture in log voltage per unit length is calibrated on the vertical Baker pulse spectrum.
+The nominal 0.25 MeV gate remains a model assumption, not the experimental mV threshold.
+
+For a fixed telescope, different accepted trajectories have different chord lengths. Tilting rotates the telescope relative
+to the laboratory zenith and changes the angular weights of those trajectories. It does not rename one model ``vertical''
+and the other ``tilted.'' They use different source/response approximations to address overlapping rate and pulse observables.
+The response-transfer model inherits the measured vertical material effect; it does not explicitly repeat the building's
+energy-dependent transport for the tilted pose. This is a real approximation and one reason the two are not interchangeable.
+
+
+\section{2026-12-04: Recover the pulse-spectrum transfer and its normalization}\label{entry:transfer}
+\entrymeta{logs/11_tilt_response.tex}{reconstruction}
+
+Let \(f^{\rm data}_{B,j}\) be the measured pooled vertical-Baker pulse fractions and let \(f^{\rm MC}_{0,j}\) and
+\(f^{\rm MC}_{25,j}\) be the chord model's vertical and tilted fractions. The transfer construction is
+\[
+ T_j=\frac{f^{\rm MC}_{25,j}}{f^{\rm MC}_{0,j}},\qquad
+ \widehat f_{25,j}=
+ \frac{f^{\rm data}_{B,j}T_j}{\sum_k f^{\rm data}_{B,k}T_k}.
+\]
+This retains the measured vertical baseline and applies the modeled relative change rather than requiring the smooth
+vertical voltage model to reproduce every histogram detail. It is a transformation of expected event fractions, not a
+physical transfer of muon energy. Fractions sum to one and therefore do not predict the total count.
+
+The independent rate normalization comes from an angular/geometrical acceptance ratio
+\(Q=R_{25}/R_0\). The archived nominal chord value is \(Q=0.853425\) with quoted MC error 0.000438 for
+524,288 shared trial rays. Those numbers are retained as archived outputs, not independently regenerated here.
+The expected tilted count is \(\mu_{25}=Q\,\widehat R_B\mathcal E_{25}\), and its bin expectation is
+\(\mu_{25,j}=\mu_{25}\widehat f_{25,j}\). Renormalizing the fractions to the observed B12 total would conceal the
+total-rate discrepancy, so that operation is used only for a conditional shape comparison and is labeled accordingly.
+\begin{center}
+\small
+\begin{tabular}{lr}
+\toprule
+Pulse interval mV & Archived predicted tilted fraction \\
+\midrule
+$<10$ & 0.0418297 \\
+10--15 & 0.0457555 \\
+15--20 & 0.0292498 \\
+20--25 & 0.0667948 \\
+25--30 & 0.1019162 \\
+30--35 & 0.1489127 \\
+35--40 & 0.1657109 \\
+40--50 & 0.1715694 \\
+50--60 & 0.0976410 \\
+60--80 & 0.0692524 \\
+80--100 & 0.0293607 \\
+$\geq100$ & 0.0320079 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\section{2026-12-04: Compare held-out shape agreement with the unresolved rate mismatch}\label{entry:tilt_results}
+\entrymeta{logs/11_tilt_response.tex}{reconstruction}
+
+The archived transfer predicts about 39.98 percent of tilted coincidences at or above 40 mV; the data give
+\(1568/3812=41.13\) percent. Comparing the twelve fractions conditional on the observed total gives
+\[
+ G_{\rm cond}=2\sum_jn_j\log\frac{n_j}{N\widehat f_{25,j}}=5.405.
+\]
+The 4 December audit reproduces that statistic from the saved vector and original counts. Its uncertainty includes
+the finite fitted vertical reference and response-model choices, so no nominal degrees-of-freedom p-value is promoted
+to a fully calibrated simulation-validation probability here. The pattern is descriptively compatible at the displayed
+counting precision while the absolute rate is not reproduced by the nominal model.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\linewidth]{figures/tilt_shape_and_rate.pdf}
+\caption{Conditional tilted pulse proportions and inclusive tilt/vertical rate predictions. Data rate bars are exact 95 percent counting intervals. The archived model points omit systematic uncertainty; chord-kernel provenance is discussed in the entry.}
+\end{figure}
+
+The transport model predicts 3,439 coincidences; the chord response predicts about 3,449. The data contain 3,812,
+about 363 more than the nominal chord prediction. This is approximately 10.5 percent above that prediction (or a model
+rate 9.5 percent below the data, with the data in the denominator). These percentages must not be interchanged without
+stating the denominator. They compare predictions to data after calibrating on the vertical reference.
+
+With the offline \(V\geq40\) mV selection, the nominal chord prediction is about 1,379 and 1,568 are observed.
+The high-pulse tilt/vertical rate ratio is about 0.981 with counting interval approximately [0.931, 1.033], compared with
+a model value near 0.863. Removing low pulses therefore does not remove the nominal angular-rate discrepancy.
+The 40 mV selection is an offline analysis boundary, distinct from the model's nominal 0.25 MeV gate.
+
+Archived angle scenarios at 20, 25, and 30 degrees give approximately 0.9040, 0.8534, and 0.7951 for the chord rate ratio.
+The 20-to-30-degree span is about 10.9 percentage points. It is a sensitivity range under deliberately changed angles,
+not a measured plus/minus-five-degree uncertainty and not an eleven-percent change relative to zero. The acquisition
+metadata say only approximately 25 degrees, so this is a plausible source of uncertainty that the data alone cannot resolve.
+Archived spacing scenarios also alter the ratio. Changing assumed kernel width affects the pulse-fraction prediction
+less than the rate mismatch in the documented trials, but the unrecovered fitting program limits complete replay.
+
+The next decision supported by the existing records is to keep both results visible: normalized pulse proportions can be
+described by a simple response transfer, while the total tilted count challenges the nominal angular/geometry assumptions.
+Agreement between the two model rates is not an independent confirmation, since they share geometry assumptions and
+the same vertical calibration. No extra detector data were acquired to resolve the ambiguity.

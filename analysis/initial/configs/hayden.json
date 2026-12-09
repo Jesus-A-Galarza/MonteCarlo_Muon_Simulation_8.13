@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "title": "Hayden Library · reading-room wing",
+  "description": "Local section only, with a slab cut-out illustrating angular dilution. Coordinate origin at an illustrative basement level.",
+  "sources": [
+    "MIT 8.13 CosmicWatch manual (2024), sections 4.2, 5.2-5.3.",
+    "https://libraries.mit.edu/hayden/about-hayden/",
+    "https://www.kvarch.net/projects/hayden-library",
+    "https://www.cambridgema.gov/-/media/files/cdd/planning/towngown/tg2018/town_gown_2018_mit.pdf",
+    "https://listart.mit.edu/art-artists/hayden-memorial-library-1948",
+    "https://ist.mit.edu/sites/default/files/documents/public-map.pdf"
+  ],
+  "detector": {
+    "orientation": "vertical",
+    "face_cm": [
+      5,
+      5
+    ],
+    "thickness_cm": 1,
+    "separation_cm": 3,
+    "offset_cm": [
+      0,
+      0
+    ],
+    "threshold_mev": 0.25,
+    "efficiency": [
+      1,
+      1
+    ]
+  },
+  "detector_basis": "Face and thickness verified from manual. Separation (active center to center), efficiency, and MIP-equivalent threshold assumed. Measure these on the actual pair.",
+  "source": {
+    "soft_scale": 1.0
+  },
+  "materials": {
+    "concrete": {
+      "density_g_cm3": 2.3
+    },
+    "limestone": {
+      "density_g_cm3": 2.65
+    }
+  },
+  "solids": [
+    {
+      "id": "first_floor",
+      "kind": "floor",
+      "center_m": [
+        0,
+        0,
+        3
+      ],
+      "size_m": [
+        30,
+        20,
+        0.15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "second_floor",
+      "kind": "floor",
+      "center_m": [
+        0,
+        0,
+        7
+      ],
+      "size_m": [
+        30,
+        20,
+        0.15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "roof",
+      "kind": "roof",
+      "center_m": [
+        0,
+        0,
+        11
+      ],
+      "size_m": [
+        30,
+        20,
+        0.15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "stair_cut",
+      "kind": "opening",
+      "center_m": [
+        4,
+        0,
+        7
+      ],
+      "size_m": [
+        3,
+        4,
+        0.6
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "void",
+      "status": "assumed",
+      "source": "New stair penetrates an existing slab (KVA). Location and every dimension in this model assumed."
+    },
+    {
+      "id": "limestone_face",
+      "kind": "wall",
+      "center_m": [
+        -15,
+        0,
+        5.5
+      ],
+      "size_m": [
+        0.12,
+        20,
+        11
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "limestone",
+      "status": "assumed",
+      "source": "Documented limestone facade; dimensions and position assumed."
+    }
+  ],
+  "positions": {
+    "upper": {
+      "xyz_m": [
+        0,
+        0,
+        7.9
+      ],
+      "hours": 24,
+      "status": "assumed",
+      "note": "Upper scintillator midplane, local coordinates. Proposed position only."
+    },
+    "lower": {
+      "xyz_m": [
+        0,
+        0,
+        0.9
+      ],
+      "hours": 24,
+      "status": "assumed",
+      "note": "Upper scintillator midplane, local coordinates. Proposed position only."
+    },
+    "under_slab": {
+      "xyz_m": [
+        -3,
+        0,
+        4
+      ],
+      "hours": 24,
+      "status": "assumed",
+      "note": "Upper scintillator midplane, local coordinates. Proposed position only."
+    },
+    "under_opening": {
+      "xyz_m": [
+        4,
+        0,
+        4
+      ],
+      "hours": 24,
+      "status": "assumed",
+      "note": "Upper scintillator midplane, local coordinates. Proposed position only."
+    }
+  },
+  "uncertainties": [
+    {
+      "paths": [
+        "/materials/concrete/density_g_cm3"
+      ],
+      "uniform": [
+        2.1,
+        2.5
+      ],
+      "status": "assumed",
+      "source": "Exploratory table-material bulk-density range, not a posterior."
+    },
+    {
+      "paths": [
+        "/materials/limestone/density_g_cm3"
+      ],
+      "uniform": [
+        2.2,
+        2.8
+      ],
+      "status": "assumed",
+      "source": "Exploratory table-material bulk-density range, not a posterior."
+    },
+    {
+      "paths": [
+        "/solids/0/size_m/2",
+        "/solids/1/size_m/2"
+      ],
+      "uniform": [
+        0.1,
+        0.22
+      ],
+      "status": "assumed",
+      "source": "Same sampled thickness for this family; split paths into separate entries for independent errors."
+    },
+    {
+      "paths": [
+        "/solids/2/size_m/2"
+      ],
+      "uniform": [
+        0.08,
+        0.22
+      ],
+      "status": "assumed",
+      "source": "Same sampled thickness for this family; split paths into separate entries for independent errors."
+    }
+  ],
+  "verified": [
+    "Two-story riverfront library wing and basement; renovated stair crosses a slab; limestone exterior. Actual courtyard not represented in this local wing."
+  ],
+  "unknown": [
+    "Original floor material and deck type for chosen bay, structural steel locations, roof stack, footprint, hole dimensions, levels."
+  ],
+  "plan_envelope": {
+    "status": "estimated",
+    "map_x_span_m": 98.4,
+    "map_y_span_m": 60.1,
+    "reading_allowance_m": 3,
+    "source": "https://ist.mit.edu/sites/default/files/documents/public-map.pdf",
+    "method": "Measure labeled gray footprint bounding box on FIS campus map (2024-12-16). Scale bar is 500 ft. Map-axis spans include any wings and courtyards; local test solids do not fill this envelope."
+  },
+  "parameter_evidence": {
+    "solid.size_m.x_y": "Assumed local bay extent or wall width; public outer envelope recorded separately.",
+    "solid.size_m.z": "Assumed; no measured local slab, roof, wall or beam thickness.",
+    "solid.center_m.z": "All z coordinates assumed; documented renovation cut is qualitative.",
+    "solid.center_m.x_y_and_rotation_deg": "Assumed local coordinates in a hypothetical stack.",
+    "positions.xyz_m": "Assumed until field survey.",
+    "materials.density_g_cm3": "Reference or proxy; no MIT-site specimen measured.",
+    "detector.face_cm_and_thickness_cm": "Verified nominal manual dimensions.",
+    "detector.other": "Assumed unless recorded in the run log."
+  }
+}

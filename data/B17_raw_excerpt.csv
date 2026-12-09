@@ -1,0 +1,9 @@
+event,elapsed_ms,adc_high,adc_low,pulse_mv,board_c,board_pa,dead_us,coinc,device
+1,203,458.0,9.0,12.62,25.2,102475.36,47973,0,HendrikLorentz
+2,311,630.0,9.0,14.37,25.2,102475.7,6290,0,HendrikLorentz
+3,766,409.0,9.0,12.26,25.2,102476.05,49819,0,HendrikLorentz
+4,832,706.0,17.0,17.19,25.2,102476.05,1849,0,HendrikLorentz
+5,908,963.0,314.0,59.41,25.2,102476.05,1850,0,HendrikLorentz
+6,1683,435.0,9.0,12.45,25.2,102476.38,49819,0,HendrikLorentz
+7,1738,293.0,9.0,10.99,25.2,102476.38,1852,0,HendrikLorentz
+8,1762,829.0,78.0,25.94,25.2,102476.38,4016,0,HendrikLorentz

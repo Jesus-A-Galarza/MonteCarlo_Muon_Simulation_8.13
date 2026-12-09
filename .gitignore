@@ -1,0 +1,16 @@
+/.venv/
+/venv/
+/runs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+/notebook/*.aux
+/notebook/*.log
+/notebook/*.out
+/notebook/*.toc
+/notebook/*.fls
+/notebook/*.fdb_latexmk
+/notebook/*.synctex.gz

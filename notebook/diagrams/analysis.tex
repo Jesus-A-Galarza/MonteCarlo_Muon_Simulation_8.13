@@ -1,0 +1,10 @@
+\begin{center}
+\begin{tikzpicture}[>=Stealth,node distance=6mm,every node/.style={font=\small},
+ box/.style={draw=ink,rounded corners=2pt,fill=blue!4,align=center,text width=112mm,minimum height=8mm}]
+\node[box] (a) {Five raw event streams + corrected acquisition manifest};
+\node[box,below=of a] (b) {Continuity checks; all-trigger dead-time sum; coincidence selection};
+\node[box,below=of b] (c) {Time bins + independent weather records; standardized exposures};
+\node[box,below=of c] (d) {Rate ratios, pulse spectra, conditional tests, model comparison};
+\draw[->] (a)--(b);\draw[->] (b)--(c);\draw[->] (c)--(d);
+\end{tikzpicture}
+\end{center}

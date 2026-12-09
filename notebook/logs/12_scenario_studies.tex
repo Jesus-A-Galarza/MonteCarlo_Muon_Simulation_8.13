@@ -1,0 +1,57 @@
+\chapter{Archived scenario studies and unexecuted extensions}\label{log:scenarios}
+\noindent\textbf{Experiment log file:} \path{logs/12_scenario_studies.tex}\par
+\subsection*{Objectives}
+Record the other calculations undertaken in developing the building-shadow project and distinguish simulations and proposed acquisitions from actual measurements.
+\subsection*{Procedure and apparatus}
+Inspect initial material/geometry scans, a finite detector-area effect example, and an external building-mesh sightline study. Retain the assumed inputs and uncertainty limitations; add no simulated scenario to the acquisition ledger.
+\input{diagrams/model.tex}
+\noindent\textit{Diagram reconstructed from the recorded arrangement and manual; dimensions marked nominal were not measured for the uploaded pair.}
+
+\section{2026-12-04: Recover finite-area maps, slab openings, and paired geometry revisions}\label{entry:maps}
+\entrymeta{logs/12_scenario_studies.tex}{reconstruction}
+
+\textbf{Original execution dates:} individually unrecorded. The initial studies are already included in the explicitly dated
+17 November archive. A later finite-area effect output and sightline files have no trustworthy internal execution timestamp,
+so their filesystem modification times are not treated as experiment dates.
+
+The original simulation compared upper and lower positions, spatial maps under a slab opening, equal-thickness versus
+equal-mass materials, and source-shape scenarios. These calculations explored feasibility. None of their proposed positions
+is an extra measured station. A total area map is a forward-model prediction convolved with the finite telescope acceptance;
+it cannot be presented as a measured image from five isolated runs.
+
+In a paired Baker revision, increasing the assumed residential floor thicknesses from 15 to 20 cm changes the selected
+modeled transmission from 0.84826 to 0.81324, a difference of -0.03502. The paired MC standard error is about
+\(9.3\times10^{-6}\), and the rate change is about -0.00618 Hz. These tiny numerical errors do not make the floor
+thicknesses known. The comparison uses the same random trajectories to reduce subtraction noise.
+
+The Hayden opening example at 3 cm detector centers predicts slab/opening rates 0.16569 and 0.16895 Hz, a
+1.93 percent difference. Two 24-hour runs would have a ratio counting error around 1.18 percent under those assumptions.
+At 2, 5, and 10 cm spacing, the predicted relative opening effects are approximately 1.75, 2.33, and 2.80 percent,
+while coincidence rates decrease as the pair separates. Narrowing the field of view can improve spatial contrast at
+the cost of counts. The full table is \path{analysis/initial/results/opening_design.csv}.
+
+An additional saved detector-area example is in \path{analysis/scenarios/CosmicWatch_Effect_Rates.csv} and
+\path{CosmicWatch_Effect_Results.json}. Its exact generation program was not recovered; the numeric output is retained
+as an archived example, not rerun and relabeled as a measurement. The spatial/geometry source files that do survive
+are listed in the reproducibility log.
+
+
+\section{2026-12-04: Record the public 3D-mesh sightline exploration and its limits}\label{entry:external_mesh}
+\entrymeta{logs/12_scenario_studies.tex}{reconstruction}
+
+The later scenario study read a public Cambridge building OBJ tile and its catalog, transformed geographic coordinates
+from EPSG:4326 to EPSG:2249, converted US survey feet using \(1200/3937\) meters per foot, and intersected sampled
+rays with triangulated exterior meshes. Code is preserved in \path{analysis/scenarios/sightlines.py}; its map-item metadata
+are in \path{city_webmap.json} and \path{candidate_tile.json}. The source tile is \path{cambridge_g4_obj.zip}, outside
+the compact LaTeX bundle and identified by hash in the archive manifest.
+
+The studied target was the Green Building, using hypothetical station points, 5 cm telescope centers, a 45-degree tilt,
+32,768 trial rays, and seed 9173. The code compares target-facing and opposite directions and separates target-building
+mesh intersections from other nearby meshes. Those hypothetical coordinates are not the measured Baker/Hayden/Junior
+Lab coordinates. This was an external-data feasibility exploration, not a correction applied to the five field runs.
+
+An exterior mesh can identify which directions meet a building envelope. It cannot determine the internal material
+column, slab stack, density, or muon survival along that direction. The surviving source permits the geometric exploration
+to be repeated with GDAL and the external tile, but no archived numerical table of all printed sightline fractions was
+recovered. The notebook therefore does not invent an attenuation result from the mesh or claim this proposed experiment
+was performed. Once the no-additional-data constraint was stated, it remained an unexecuted extension.

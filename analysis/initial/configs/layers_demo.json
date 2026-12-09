@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "title": "Layered assembly",
+  "description": "User-specified illustrative layer example.",
+  "sources": [
+    "MIT 8.13 CosmicWatch manual (2024), sections 4.2, 5.2-5.3."
+  ],
+  "detector": {
+    "orientation": "vertical",
+    "face_cm": [
+      5,
+      5
+    ],
+    "thickness_cm": 1,
+    "separation_cm": 3,
+    "offset_cm": [
+      0,
+      0
+    ],
+    "threshold_mev": 0.25,
+    "efficiency": [
+      1,
+      1
+    ]
+  },
+  "detector_basis": "Face and thickness verified from manual. Separation (active center to center), efficiency, and MIP-equivalent threshold assumed. Measure these on the actual pair.",
+  "source": {
+    "soft_scale": 1.0
+  },
+  "materials": {
+    "air": {
+      "density_g_cm3": 0.001205
+    },
+    "brick": {
+      "density_g_cm3": 1.8
+    },
+    "concrete": {
+      "density_g_cm3": 2.3
+    },
+    "steel": {
+      "density_g_cm3": 7.874
+    }
+  },
+  "solids": [
+    {
+      "id": "roof",
+      "kind": "roof",
+      "center_m": [
+        0,
+        0,
+        6
+      ],
+      "size_m": [
+        30,
+        20,
+        0.15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "floor",
+      "kind": "floor",
+      "center_m": [
+        0,
+        0,
+        4
+      ],
+      "size_m": [
+        30,
+        20,
+        0.2
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "steel",
+      "kind": "layer",
+      "center_m": [
+        0,
+        0,
+        3
+      ],
+      "size_m": [
+        30,
+        20,
+        0.05
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "steel",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "brick_wall",
+      "kind": "wall",
+      "center_m": [
+        2,
+        0,
+        2
+      ],
+      "size_m": [
+        0.3,
+        8,
+        4
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "brick",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "air_gap",
+      "kind": "gap",
+      "center_m": [
+        0,
+        0,
+        4.25
+      ],
+      "size_m": [
+        30,
+        20,
+        0.15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "air",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    }
+  ],
+  "positions": {
+    "station": {
+      "xyz_m": [
+        0,
+        0,
+        1
+      ],
+      "hours": 24,
+      "status": "assumed",
+      "note": "Upper scintillator midplane, local coordinates. Proposed position only."
+    }
+  },
+  "uncertainties": [
+    {
+      "paths": [
+        "/materials/air/density_g_cm3"
+      ],
+      "uniform": [
+        0.0011,
+        0.0013
+      ],
+      "status": "assumed",
+      "source": "Exploratory table-material bulk-density range, not a posterior."
+    },
+    {
+      "paths": [
+        "/materials/brick/density_g_cm3"
+      ],
+      "uniform": [
+        1.5,
+        2.1
+      ],
+      "status": "assumed",
+      "source": "Exploratory table-material bulk-density range, not a posterior."
+    },
+    {
+      "paths": [
+        "/materials/concrete/density_g_cm3"
+      ],
+      "uniform": [
+        2.1,
+        2.5
+      ],
+      "status": "assumed",
+      "source": "Exploratory table-material bulk-density range, not a posterior."
+    },
+    {
+      "paths": [
+        "/materials/steel/density_g_cm3"
+      ],
+      "uniform": [
+        7.7,
+        8.05
+      ],
+      "status": "assumed",
+      "source": "Exploratory table-material bulk-density range, not a posterior."
+    },
+    {
+      "paths": [
+        "/solids/1/size_m/2"
+      ],
+      "uniform": [
+        0.1,
+        0.22
+      ],
+      "status": "assumed",
+      "source": "Same sampled thickness for this family; split paths into separate entries for independent errors."
+    },
+    {
+      "paths": [
+        "/solids/0/size_m/2"
+      ],
+      "uniform": [
+        0.08,
+        0.22
+      ],
+      "status": "assumed",
+      "source": "Same sampled thickness for this family; split paths into separate entries for independent errors."
+    }
+  ],
+  "verified": [],
+  "unknown": [
+    "All dimensions hypothetical."
+  ]
+}

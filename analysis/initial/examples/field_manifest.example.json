@@ -1,0 +1,11 @@
+{
+  "reference": "outdoors",
+  "note": "Copy this file beside the project root and replace filenames with actual logs. Use the same configuration, cuts, and one logging unit for every repeat. Record field metadata in each run.",
+  "runs": [
+    {"station":"outdoors","file":"sky_before.txt","config":"configs/open_sky.json","position":"reference","field_note":"10 h clear-sky reference; record actual spacing, alignment and start and end UTC."},
+    {"station":"upper","file":"upper_before.txt","config":"configs/baker.json","position":"upper","field_note":"18 h; record approved location, local x/y/z, gain/threshold, orientation and setup photograph."},
+    {"station":"lower","file":"lower.txt","config":"configs/baker.json","position":"lower","field_note":"36 h in the same residential stack. Log common-elevation weather and outages."},
+    {"station":"upper","file":"upper_after.txt","config":"configs/baker.json","position":"upper","field_note":"18 h repeat at taped coordinates."},
+    {"station":"outdoors","file":"sky_after.txt","config":"configs/open_sky.json","position":"reference","field_note":"10 h repeat. Check block stability before pooling."}
+  ]
+}

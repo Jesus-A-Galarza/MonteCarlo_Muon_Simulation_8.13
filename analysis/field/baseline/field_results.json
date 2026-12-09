@@ -1,0 +1,674 @@
+{
+  "pressure_reference_hpa": 1013.25,
+  "beta_used_per_hpa": -0.00141,
+  "beta_stress_range": [
+    -0.002,
+    -0.0008
+  ],
+  "pressure_beta_within_runs": {
+    "beta_per_hpa": -0.0018138141685972472,
+    "ci95_per_hpa": [
+      -0.006944795375953319,
+      0.003327451173501631
+    ],
+    "p_beta_zero": 0.4889897774857148
+  },
+  "pressure_beta_within_b17": {
+    "beta_per_hpa": -0.0024507976277842658,
+    "ci95_per_hpa": [
+      -0.008425907503054126,
+      0.003538388618287417
+    ],
+    "p_beta_zero": 0.42221469923533983
+  },
+  "runs": [
+    {
+      "run": "B09",
+      "filename": "Baker_1630_11_9_2026.txt",
+      "location": "Baker sixth floor",
+      "tilt_from_zenith_deg": 0,
+      "start_est": "2026-11-09T16:30:00-05:00",
+      "end_est": "2026-11-10T12:41:19.334000-05:00",
+      "device": "HendrikLorentz",
+      "firmware_calendar_header": "### Launch time: 0:00:05 1/1/2019",
+      "sha256": "cea7b4b7d3b8efa4ad043c0b3060f33656fbeebb790c374fa24878b10f28dde5",
+      "wall_s": 72679.334,
+      "largest_trigger_gap_s": 4.184999999997672,
+      "recorded_dead_s": 4087.9755319999995,
+      "pulse_coinc_median_mv": 36.555,
+      "board_min_c": 23.54,
+      "board_max_c": 29.62,
+      "onboard_pressure_min_hpa": 1006.2911,
+      "onboard_pressure_max_hpa": 1011.0652,
+      "live_s": 68591.35846800002,
+      "live_fraction": 0.9437532609751215,
+      "all_triggers": 255631,
+      "all_trigger_live_hz": 3.7268688900404228,
+      "coincidences": 11204,
+      "wall_rate_hz": 0.15415661348795517,
+      "rate_raw_hz": 0.1633441916043551,
+      "rate_raw_se_hz": 0.0015431819888590736,
+      "n": 11204,
+      "exposure_s": 68847.8007822462,
+      "rate_hz": 0.16273577184311716,
+      "se_hz": 0.0015374339888354028,
+      "ci95_hz": [
+        0.15973623730425535,
+        0.16577747986992725
+      ],
+      "kbos_pressure_hpa": 1010.6046143836878,
+      "kbos_pressure_min_hpa": 1006.74,
+      "kbos_pressure_max_hpa": 1012.2,
+      "kbos_pressure_correction_pct": -0.37247713264981774,
+      "kbos_min_c": 7.777777777777778,
+      "kbos_max_c": 12.777777777777779,
+      "kbos_routine_reports": 20,
+      "kbos_reports_with_hourly_precip": 0,
+      "board_pressure_hpa": 1008.3135238218871,
+      "mean_board_c": 28.832906517024664,
+      "hourly_pressure_corrected_deviance": 19.58680190332194,
+      "hourly_dof": 20,
+      "hourly_p": 0.4840292082291373
+    },
+    {
+      "run": "H11",
+      "filename": "Hayden_1300_11_11_2026.txt",
+      "location": "Hayden top floor",
+      "tilt_from_zenith_deg": 0,
+      "start_est": "2026-11-11T13:00:00-05:00",
+      "end_est": "2026-11-12T05:29:59.071000-05:00",
+      "device": "HendrikLorentz",
+      "firmware_calendar_header": "### Launch time: 0:00:05 1/1/2019",
+      "sha256": "9b146cb5e768d0664a8cff5f21d593c2864a3c7795168065760b4895e7b5d948",
+      "wall_s": 59399.071,
+      "largest_trigger_gap_s": 3.800999999999476,
+      "recorded_dead_s": 3303.081079,
+      "pulse_coinc_median_mv": 36.92,
+      "board_min_c": 25.08,
+      "board_max_c": 29.44,
+      "onboard_pressure_min_hpa": 1006.4322,
+      "onboard_pressure_max_hpa": 1010.807,
+      "live_s": 56095.989921,
+      "live_fraction": 0.94439170472885,
+      "all_triggers": 192127,
+      "all_trigger_live_hz": 3.4249685275288395,
+      "coincidences": 8209,
+      "wall_rate_hz": 0.13820081462216807,
+      "rate_raw_hz": 0.14633844614491584,
+      "rate_raw_se_hz": 0.001615151672473962,
+      "n": 8209,
+      "exposure_s": 56296.21154677572,
+      "rate_hz": 0.14581798267507323,
+      "se_hz": 0.0016094072665032615,
+      "ci95_hz": [
+        0.14268046041444812,
+        0.1490071088563233
+      ],
+      "kbos_pressure_hpa": 1010.7238098546476,
+      "kbos_pressure_min_hpa": 1008.0001290277639,
+      "kbos_pressure_max_hpa": 1011.8,
+      "kbos_pressure_correction_pct": -0.3556573706729127,
+      "kbos_min_c": 9.444444444444445,
+      "kbos_max_c": 13.88888888888889,
+      "kbos_routine_reports": 16,
+      "kbos_reports_with_hourly_precip": 0,
+      "board_pressure_hpa": 1009.3723001660109,
+      "mean_board_c": 27.4361252629939,
+      "hourly_pressure_corrected_deviance": 22.687300428260983,
+      "hourly_dof": 16,
+      "hourly_p": 0.12235281772373746
+    },
+    {
+      "run": "B12",
+      "filename": "Baker_0700_11_12_2026_angle_25.txt",
+      "location": "Baker sixth floor",
+      "tilt_from_zenith_deg": 25,
+      "start_est": "2026-11-12T07:00:00-05:00",
+      "end_est": "2026-11-12T14:12:39.449000-05:00",
+      "device": "HendrikLorentz",
+      "firmware_calendar_header": "### Launch time: 0:00:06 1/1/2019",
+      "sha256": "2d3c078d0c044401f757892613402664604ab96d91cf5394a5240fdef7714a54",
+      "wall_s": 25959.449,
+      "largest_trigger_gap_s": 3.162000000000262,
+      "recorded_dead_s": 1463.583598,
+      "pulse_coinc_median_mv": 37.09,
+      "board_min_c": 26.32,
+      "board_max_c": 29.35,
+      "onboard_pressure_min_hpa": 1001.6777000000001,
+      "onboard_pressure_max_hpa": 1005.9186,
+      "live_s": 24495.865402000007,
+      "live_fraction": 0.9436203904790124,
+      "all_triggers": 93156,
+      "all_trigger_live_hz": 3.802927492914544,
+      "coincidences": 3812,
+      "wall_rate_hz": 0.14684441106588972,
+      "rate_raw_hz": 0.15561809870529264,
+      "rate_raw_se_hz": 0.002520482340529661,
+      "n": 3812,
+      "exposure_s": 24737.517443939487,
+      "rate_hz": 0.15409792064376746,
+      "se_hz": 0.0024958606417014866,
+      "ci95_hz": [
+        0.14924452365350355,
+        0.1590689584542552
+      ],
+      "kbos_pressure_hpa": 1006.2893507897037,
+      "kbos_pressure_min_hpa": 1003.6134251666864,
+      "kbos_pressure_max_hpa": 1008.1,
+      "kbos_pressure_correction_pct": -0.9768645640659601,
+      "kbos_min_c": 10.11111111111111,
+      "kbos_max_c": 11.666666666666666,
+      "kbos_routine_reports": 7,
+      "kbos_reports_with_hourly_precip": 0,
+      "board_pressure_hpa": 1004.3489095600006,
+      "mean_board_c": 29.073836659677312,
+      "hourly_pressure_corrected_deviance": 7.053133480845673,
+      "hourly_dof": 7,
+      "hourly_p": 0.4233686862732304
+    },
+    {
+      "run": "J13",
+      "filename": "JLabl_1600__11_13_2026.txt",
+      "location": "Junior Lab (Building 4 third floor, presumed)",
+      "tilt_from_zenith_deg": 0,
+      "start_est": "2026-11-13T16:00:00-05:00",
+      "end_est": "2026-11-14T13:16:19.490000-05:00",
+      "device": "HendrikLorentz",
+      "firmware_calendar_header": "### Launch time: 0:00:05 1/1/2019",
+      "sha256": "f75e150cc051e46c282d1ea9a858d56d9f8eed1c17a731c4684ca1195d6b034a",
+      "wall_s": 76579.49,
+      "largest_trigger_gap_s": 5.4209999999984575,
+      "recorded_dead_s": 4200.819151,
+      "pulse_coinc_median_mv": 36.73,
+      "board_min_c": 24.91,
+      "board_max_c": 30.94,
+      "onboard_pressure_min_hpa": 997.3241,
+      "onboard_pressure_max_hpa": 1000.8178,
+      "live_s": 72378.67084900002,
+      "live_fraction": 0.9451443310604447,
+      "all_triggers": 223973,
+      "all_trigger_live_hz": 3.0944613568168946,
+      "coincidences": 10845,
+      "wall_rate_hz": 0.14161755321170197,
+      "rate_raw_hz": 0.14983695987766035,
+      "rate_raw_se_hz": 0.001438812408748419,
+      "n": 10845,
+      "exposure_s": 73286.056938157,
+      "rate_hz": 0.14798176424134316,
+      "se_hz": 0.001420997855487538,
+      "ci95_hz": [
+        0.14520960612194994,
+        0.1507935438603662
+      ],
+      "kbos_pressure_hpa": 1004.4142215363283,
+      "kbos_pressure_min_hpa": 1002.47,
+      "kbos_pressure_max_hpa": 1005.0,
+      "kbos_pressure_correction_pct": -1.2381428706454867,
+      "kbos_min_c": 2.2222222222222223,
+      "kbos_max_c": 6.873378086421225,
+      "kbos_routine_reports": 21,
+      "kbos_reports_with_hourly_precip": 0,
+      "board_pressure_hpa": 999.13450907883,
+      "mean_board_c": 30.339742658497908,
+      "hourly_pressure_corrected_deviance": 22.70725404117252,
+      "hourly_dof": 21,
+      "hourly_p": 0.35978338975653956
+    },
+    {
+      "run": "B17",
+      "filename": "Baker_1300_11_17_2026.txt",
+      "location": "Baker sixth floor",
+      "tilt_from_zenith_deg": 0,
+      "start_est": "2026-11-17T13:00:00-05:00",
+      "end_est": "2026-11-20T10:33:19.149000-05:00",
+      "device": "HendrikLorentz",
+      "firmware_calendar_header": "### Launch time: 0:00:05 1/1/2019",
+      "sha256": "0426fbcbe1396260108c22c2b9e22b0ff302650c9851a6d0ba8101ace2c4ba3e",
+      "wall_s": 250399.149,
+      "largest_trigger_gap_s": 3.81600000000617,
+      "recorded_dead_s": 14169.380152,
+      "pulse_coinc_median_mv": 36.73,
+      "board_min_c": 25.2,
+      "board_max_c": 32.33,
+      "onboard_pressure_min_hpa": 1019.387,
+      "onboard_pressure_max_hpa": 1027.9911,
+      "live_s": 236229.76884800004,
+      "live_fraction": 0.9434128262472651,
+      "all_triggers": 915217,
+      "all_trigger_live_hz": 3.874266162402624,
+      "coincidences": 37554,
+      "wall_rate_hz": 0.14997654804330027,
+      "rate_raw_hz": 0.15897234367681995,
+      "rate_raw_se_hz": 0.0008203392209970318,
+      "n": 37554,
+      "exposure_s": 231674.57957679612,
+      "rate_hz": 0.16209806042855684,
+      "se_hz": 0.0008364687438176171,
+      "ci95_hz": [
+        0.16046270392918646,
+        0.16374593172002358
+      ],
+      "kbos_pressure_hpa": 1027.061391447681,
+      "kbos_pressure_min_hpa": 1023.2,
+      "kbos_pressure_max_hpa": 1029.9,
+      "kbos_pressure_correction_pct": 1.9662015917002895,
+      "kbos_min_c": 7.222222222222222,
+      "kbos_max_c": 17.77777777777778,
+      "kbos_routine_reports": 69,
+      "kbos_reports_with_hourly_precip": 0,
+      "board_pressure_hpa": 1024.004917122226,
+      "mean_board_c": 30.962049603530836,
+      "hourly_pressure_corrected_deviance": 74.26434920109875,
+      "hourly_dof": 69,
+      "hourly_p": 0.31077517606332494
+    }
+  ],
+  "baker_reference_raw": {
+    "n": 48758,
+    "exposure_s": 304821.127316,
+    "rate_hz": 0.1599561041891098,
+    "se_hz": 0.0007243990575451652,
+    "ci95_hz": [
+      0.15853941791790996,
+      0.16138230010676405
+    ]
+  },
+  "baker_reference": {
+    "n": 48758,
+    "exposure_s": 300522.38035904244,
+    "rate_hz": 0.1622441561315582,
+    "se_hz": 0.0007347610420353879,
+    "ci95_hz": [
+      0.16080720522718858,
+      0.16369075271073297
+    ]
+  },
+  "ratios": {
+    "B17/B09": {
+      "raw": {
+        "ratio": 0.9732353634090373,
+        "ratio_ci95": [
+          0.9528897714805058,
+          0.9940749829625212
+        ],
+        "ratio_se": 0.01047674012776114,
+        "conditional_p": 0.011869571050343718,
+        "signed_root_deviance": -2.514005316209977,
+        "null_ratio": 1
+      },
+      "kbos_mslp": {
+        "ratio": 0.996081307709192,
+        "ratio_ci95": [
+          0.975258118811388,
+          1.0174101211467612
+        ],
+        "ratio_se": 0.010722673465579478,
+        "conditional_p": 0.7140730425275802,
+        "signed_root_deviance": -0.3646124861931277,
+        "null_ratio": 1
+      },
+      "kbos_altimeter": {
+        "ratio": 0.9961639978523432,
+        "ratio_ci95": [
+          0.9753390803080346,
+          1.0174945819110683
+        ],
+        "ratio_se": 0.010723563613197921,
+        "conditional_p": 0.72213254795323,
+        "signed_root_deviance": -0.356906495685603,
+        "null_ratio": 1
+      },
+      "beta_range_sensitivity_ratios": {
+        "-0.002": 1.00579872753095,
+        "-0.0008": 0.9861327795376799
+      },
+      "onboard_pressure_sensitivity": {
+        "ratio": 0.9950065818512593,
+        "ratio_ci95": [
+          0.9742058602152941,
+          1.0163123824813969
+        ],
+        "ratio_se": 0.010711104194727353,
+        "conditional_p": 0.6429939115507732,
+        "signed_root_deviance": -0.4648151562216501,
+        "null_ratio": 1
+      },
+      "exclude_first_30_min": {
+        "ratio": 0.9976282973630347,
+        "ratio_ci95": [
+          0.9765365652467591,
+          1.0192389209498967
+        ],
+        "ratio_se": 0.010862301663440946,
+        "conditional_p": 0.8275040199768908,
+        "signed_root_deviance": -0.21803617795897517,
+        "null_ratio": 1
+      }
+    },
+    "H11/Baker": {
+      "raw": {
+        "ratio": 0.9148662808885721,
+        "ratio_ci95": [
+          0.8936155196587907,
+          0.9365314213567267
+        ],
+        "ratio_se": 0.010914434185954024,
+        "conditional_p": 5.1064714138790656e-14,
+        "signed_root_deviance": -7.537165767824716,
+        "null_ratio": 1
+      },
+      "kbos_mslp": {
+        "ratio": 0.8987564554056076,
+        "ratio_ci95": [
+          0.8778798975560836,
+          0.9200400957143434
+        ],
+        "ratio_se": 0.010722242568824746,
+        "conditional_p": 1.3910741050564693e-19,
+        "signed_root_deviance": -9.061047332126314,
+        "null_ratio": 1
+      },
+      "kbos_altimeter": {
+        "ratio": 0.8987377225916566,
+        "ratio_ci95": [
+          0.8778615998729979,
+          0.9200209192846925
+        ],
+        "ratio_se": 0.010722019084727391,
+        "conditional_p": 1.321999609691723e-19,
+        "signed_root_deviance": -9.062838899313475,
+        "null_ratio": 1
+      },
+      "beta_range_sensitivity_ratios": {
+        "-0.002": 0.8921259011883255,
+        "-0.0008": 0.9056799797202697
+      },
+      "onboard_pressure_sensitivity": {
+        "ratio": 0.9006978667434034,
+        "ratio_ci95": [
+          0.8797762132666274,
+          0.9220274820216166
+        ],
+        "ratio_se": 0.010745403774693714,
+        "conditional_p": 7.331960078682382e-19,
+        "signed_root_deviance": -8.875624119923614,
+        "null_ratio": 1
+      },
+      "exclude_first_30_min": {
+        "ratio": 0.8963829576417262,
+        "ratio_ci95": [
+          0.87523762455876,
+          0.9179464517702411
+        ],
+        "ratio_se": 0.010861244320853693,
+        "conditional_p": 6.424088945658329e-20,
+        "signed_root_deviance": -9.14625312118306,
+        "null_ratio": 1
+      }
+    },
+    "B12/Baker": {
+      "raw": {
+        "ratio": 0.9728800253931634,
+        "ratio_ci95": [
+          0.9410916150958027,
+          1.005507855738546
+        ],
+        "ratio_se": 0.016361717421514356,
+        "conditional_p": 0.10332045510017829,
+        "signed_root_deviance": -1.6412673560986204,
+        "null_ratio": 1
+      },
+      "kbos_mslp": {
+        "ratio": 0.9497902686788592,
+        "ratio_ci95": [
+          0.9187563056318713,
+          0.9816437294769936
+        ],
+        "ratio_se": 0.0159733981377072,
+        "conditional_p": 0.002092245311975322,
+        "signed_root_deviance": -3.0856701854380244,
+        "null_ratio": 1
+      },
+      "kbos_altimeter": {
+        "ratio": 0.9498348506957952,
+        "ratio_ci95": [
+          0.9187994309517746,
+          0.9816898066572047
+        ],
+        "ratio_se": 0.01597414790987247,
+        "conditional_p": 0.002149838372579934,
+        "signed_root_deviance": -3.082837953828731,
+        "null_ratio": 1
+      },
+      "beta_range_sensitivity_ratios": {
+        "-0.002": 0.9403186903489618,
+        "-0.0008": 0.9597001897718376
+      },
+      "onboard_pressure_sensitivity": {
+        "ratio": 0.9510525555654618,
+        "ratio_ci95": [
+          0.9199773478712232,
+          0.9829483501368345
+        ],
+        "ratio_se": 0.01599462704651857,
+        "conditional_p": 0.002733337966739493,
+        "signed_root_deviance": -3.005544913496052,
+        "null_ratio": 1
+      },
+      "exclude_first_30_min": {
+        "ratio": 0.947552734374551,
+        "ratio_ci95": [
+          0.9154908080217912,
+          0.9804898234434044
+        ],
+        "ratio_se": 0.01650715414117639,
+        "conditional_p": 0.0018921853960062085,
+        "signed_root_deviance": -3.1165349965085323,
+        "null_ratio": 1
+      }
+    },
+    "J13/Baker": {
+      "raw": {
+        "ratio": 0.9367379921963717,
+        "ratio_ci95": [
+          0.9173639032304244,
+          0.9564555799824447
+        ],
+        "ratio_se": 0.009945221835561277,
+        "conditional_p": 5.840141198704396e-10,
+        "signed_root_deviance": -6.198065820360863,
+        "null_ratio": 1
+      },
+      "kbos_mslp": {
+        "ratio": 0.9120930316981638,
+        "ratio_ci95": [
+          0.8932286622709055,
+          0.931291862717504
+        ],
+        "ratio_se": 0.009683569589869143,
+        "conditional_p": 2.226206013536505e-18,
+        "signed_root_deviance": -8.751137697427573,
+        "null_ratio": 1
+      },
+      "kbos_altimeter": {
+        "ratio": 0.9120757710870678,
+        "ratio_ci95": [
+          0.8932117586524987,
+          0.931274238784308
+        ],
+        "ratio_se": 0.009683386336272302,
+        "conditional_p": 2.226704062720978e-18,
+        "signed_root_deviance": -8.752954881466847,
+        "null_ratio": 1
+      },
+      "beta_range_sensitivity_ratios": {
+        "-0.002": 0.9020006462968867,
+        "-0.0008": 0.9226632135934721
+      },
+      "onboard_pressure_sensitivity": {
+        "ratio": 0.9090140904381102,
+        "ratio_ci95": [
+          0.8902134012313512,
+          0.9281481121990569
+        ],
+        "ratio_se": 0.009650880882776032,
+        "conditional_p": 1.1759961421281929e-19,
+        "signed_root_deviance": -9.07594452583377,
+        "null_ratio": 1
+      },
+      "exclude_first_30_min": {
+        "ratio": 0.9123721100396973,
+        "ratio_ci95": [
+          0.8932929670173189,
+          0.9317929607594921
+        ],
+        "ratio_se": 0.009794391999580281,
+        "conditional_p": 6.539229943978376e-18,
+        "signed_root_deviance": -8.62620480897628,
+        "null_ratio": 1
+      }
+    },
+    "J13/H11": {
+      "raw": {
+        "ratio": 1.0239070034219169,
+        "ratio_ci95": [
+          0.9948724705393107,
+          1.0538188858435453
+        ],
+        "ratio_se": 0.01497937481891465,
+        "conditional_p": 0.10652262091737527,
+        "signed_root_deviance": 1.6157839690087348,
+        "null_ratio": 1
+      },
+      "kbos_mslp": {
+        "ratio": 1.014838921281002,
+        "ratio_ci95": [
+          0.9860615284787181,
+          1.0444858935048464
+        ],
+        "ratio_se": 0.014846712183710956,
+        "conditional_p": 0.3167623778300664,
+        "signed_root_deviance": 1.007192006958535,
+        "null_ratio": 1
+      },
+      "kbos_altimeter": {
+        "ratio": 1.014840868654037,
+        "ratio_ci95": [
+          0.986063420630853,
+          1.0444878977674164
+        ],
+        "ratio_se": 0.014846740673046907,
+        "conditional_p": 0.316762301981532,
+        "signed_root_deviance": 1.00732325950154,
+        "null_ratio": 1
+      },
+      "beta_range_sensitivity_ratios": {
+        "-0.002": 1.011068779748921,
+        "-0.0008": 1.0187519148634023
+      },
+      "onboard_pressure_sensitivity": {
+        "ratio": 1.009233089143172,
+        "ratio_ci95": [
+          0.98061465874372,
+          1.0387162955257618
+        ],
+        "ratio_se": 0.014764700965422733,
+        "conditional_p": 0.5343573008944649,
+        "signed_root_deviance": 0.6283590543862455,
+        "null_ratio": 1
+      },
+      "exclude_first_30_min": {
+        "ratio": 1.017837412304264,
+        "ratio_ci95": [
+          0.988544623467955,
+          1.0480300343695002
+        ],
+        "ratio_se": 0.015115415180439731,
+        "conditional_p": 0.23539421525830406,
+        "signed_root_deviance": 1.1910384947909571,
+        "null_ratio": 1
+      }
+    },
+    "H11/B09": {
+      "kbos_mslp": {
+        "ratio": 0.8960413621637334,
+        "ratio_ci95": [
+          0.8707808549794703,
+          0.9220057869696848
+        ],
+        "ratio_se": 0.013017953231447619,
+        "conditional_p": 3.765538050939755e-14,
+        "signed_root_deviance": -7.57502720585497,
+        "null_ratio": 1
+      }
+    },
+    "H11/B17": {
+      "kbos_mslp": {
+        "ratio": 0.8995664864191333,
+        "ratio_ci95": [
+          0.8782340966691838,
+          0.9213329247952676
+        ],
+        "ratio_se": 0.010960169787323741,
+        "conditional_p": 1.6739974788648157e-18,
+        "signed_root_deviance": -8.78525145048499,
+        "null_ratio": 1
+      }
+    },
+    "B12/B09": {
+      "kbos_mslp": {
+        "ratio": 0.9469210051267838,
+        "ratio_ci95": [
+          0.912516108314886,
+          0.9824588892955832
+        ],
+        "ratio_se": 0.017755294663555916,
+        "conditional_p": 0.0035596425342714353,
+        "signed_root_deviance": -2.921628016385139,
+        "null_ratio": 1
+      }
+    },
+    "B12/B17": {
+      "kbos_mslp": {
+        "ratio": 0.950646295435994,
+        "ratio_ci95": [
+          0.9192581624603152,
+          0.9828828705329974
+        ],
+        "ratio_se": 0.016159807275316452,
+        "conditional_p": 0.0027956405130203504,
+        "signed_root_deviance": -2.998039834071704,
+        "null_ratio": 1
+      }
+    },
+    "J13/B09": {
+      "kbos_mslp": {
+        "ratio": 0.9093376494014028,
+        "ratio_ci95": [
+          0.8855615578566388,
+          0.9337494463691325
+        ],
+        "ratio_se": 0.012249498055120002,
+        "conditional_p": 1.7184432329959549e-12,
+        "signed_root_deviance": -7.055667841871543,
+        "null_ratio": 1
+      }
+    },
+    "J13/B17": {
+      "kbos_mslp": {
+        "ratio": 0.9129150826981344,
+        "ratio_ci95": [
+          0.8935354441093529,
+          0.9326564542110096
+        ],
+        "ratio_se": 0.009951892988111026,
+        "conditional_p": 3.7153063091773376e-17,
+        "signed_root_deviance": -8.427591253587401,
+        "null_ratio": 1
+      }
+    }
+  },
+  "total_wall_s": 485016.493,
+  "total_live_s": 457791.6534880001,
+  "total_coincidences": 71624
+}

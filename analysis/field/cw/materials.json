@@ -1,0 +1,145 @@
+{
+  "concrete": {
+    "table": "shielding_concrete",
+    "density_g_cm3": 2.3,
+    "density_range_g_cm3": [
+      2.1,
+      2.5
+    ],
+    "proxy": "PDG shielding concrete; proxy for normal-weight concrete",
+    "I_eV": 135.2,
+    "radiation_length_g_cm2": 26.57,
+    "source": "https://pdg.lbl.gov/2024/AtomicNuclearProperties/HTML/shielding_concrete.html",
+    "note": "I and radiation length describe the table substance. Structural bulk densities/ranges are scenario assumptions unless independently measured."
+  },
+  "reinforced_concrete": {
+    "table": "shielding_concrete",
+    "density_g_cm3": 2.41148,
+    "density_range_g_cm3": [
+      2.25,
+      2.6
+    ],
+    "proxy": "Homogenized density: 98% concrete + 2% iron by volume. Uses concrete mass stopping. For explicit bars use concrete matrix and later steel solids.",
+    "I_eV": 135.2,
+    "radiation_length_g_cm2": 26.57,
+    "source": "https://pdg.lbl.gov/2024/AtomicNuclearProperties/HTML/shielding_concrete.html",
+    "note": "I and radiation length describe the table substance. Structural bulk densities/ranges are scenario assumptions unless independently measured."
+  },
+  "steel": {
+    "table": "iron_Fe",
+    "density_g_cm3": 7.874,
+    "density_range_g_cm3": [
+      7.7,
+      8.05
+    ],
+    "proxy": "Elemental iron proxy for structural steel",
+    "I_eV": 286.0,
+    "radiation_length_g_cm2": 13.84,
+    "source": "https://pdg.lbl.gov/2024/AtomicNuclearProperties/HTML/iron_Fe.html",
+    "note": "I and radiation length describe the table substance. Structural bulk densities/ranges are scenario assumptions unless independently measured."
+  },
+  "brick": {
+    "table": "silicon_dioxide_fused_quartz",
+    "density_g_cm3": 1.8,
+    "density_range_g_cm3": [
+      1.5,
+      2.1
+    ],
+    "proxy": "Silicate proxy, effective masonry bulk density; void fraction and mortar unknown",
+    "I_eV": 139.2,
+    "radiation_length_g_cm2": 27.05,
+    "source": "https://pdg.lbl.gov/2024/AtomicNuclearProperties/HTML/silicon_dioxide_fused_quartz.html",
+    "note": "I and radiation length describe the table substance. Structural bulk densities/ranges are scenario assumptions unless independently measured."
+  },
+  "limestone": {
+    "table": "calcium_carbonate",
+    "density_g_cm3": 2.65,
+    "density_range_g_cm3": [
+      2.2,
+      2.8
+    ],
+    "proxy": "Calcium carbonate range, assumed bulk density",
+    "I_eV": 136.4,
+    "radiation_length_g_cm2": 24.03,
+    "source": "https://pdg.lbl.gov/2024/AtomicNuclearProperties/HTML/calcium_carbonate.html",
+    "note": "I and radiation length describe the table substance. Structural bulk densities/ranges are scenario assumptions unless independently measured."
+  },
+  "aluminum": {
+    "table": "aluminum_Al",
+    "density_g_cm3": 2.699,
+    "density_range_g_cm3": [
+      2.65,
+      2.85
+    ],
+    "proxy": "Elemental aluminum; alloy optional",
+    "I_eV": 166.0,
+    "radiation_length_g_cm2": 24.01,
+    "source": "https://pdg.lbl.gov/2024/AtomicNuclearProperties/HTML/aluminum_Al.html",
+    "note": "I and radiation length describe the table substance. Structural bulk densities/ranges are scenario assumptions unless independently measured."
+  },
+  "glass": {
+    "table": "plate_glass",
+    "density_g_cm3": 2.4,
+    "density_range_g_cm3": [
+      2.3,
+      2.6
+    ],
+    "proxy": "Plate glass",
+    "I_eV": 145.4,
+    "radiation_length_g_cm2": 25.66,
+    "source": "https://pdg.lbl.gov/2024/AtomicNuclearProperties/HTML/plate_glass.html",
+    "note": "I and radiation length describe the table substance. Structural bulk densities/ranges are scenario assumptions unless independently measured."
+  },
+  "wood": {
+    "table": "cellulose",
+    "density_g_cm3": 0.55,
+    "density_range_g_cm3": [
+      0.3,
+      0.8
+    ],
+    "proxy": "Cellulose mass stopping, assumed dry wood bulk density",
+    "I_eV": 77.6,
+    "radiation_length_g_cm2": 38.75,
+    "source": "https://pdg.lbl.gov/2024/AtomicNuclearProperties/HTML/cellulose.html",
+    "note": "I and radiation length describe the table substance. Structural bulk densities/ranges are scenario assumptions unless independently measured."
+  },
+  "water": {
+    "table": "water_liquid",
+    "density_g_cm3": 1.0,
+    "density_range_g_cm3": [
+      0.995,
+      1.0
+    ],
+    "proxy": "Liquid water",
+    "I_eV": 79.7,
+    "radiation_length_g_cm2": 36.08,
+    "source": "https://pdg.lbl.gov/2024/AtomicNuclearProperties/HTML/water_liquid.html",
+    "note": "I and radiation length describe the table substance. Structural bulk densities/ranges are scenario assumptions unless independently measured."
+  },
+  "air": {
+    "table": "air_dry_1_atm",
+    "density_g_cm3": 0.001205,
+    "density_range_g_cm3": [
+      0.0011,
+      0.0013
+    ],
+    "proxy": "Dry air at 20 C and 1 atm; optional explicit solid",
+    "I_eV": 85.7,
+    "radiation_length_g_cm2": 36.62,
+    "source": "https://pdg.lbl.gov/2024/AtomicNuclearProperties/HTML/air_dry_1_atm.html",
+    "note": "I and radiation length describe the table substance. Structural bulk densities/ranges are scenario assumptions unless independently measured."
+  },
+  "scintillator": {
+    "table": "polystyrene",
+    "density_g_cm3": 1.032,
+    "density_range_g_cm3": [
+      1.02,
+      1.06
+    ],
+    "proxy": "Polystyrene range proxy; v3 lab manual sec. 4.2 gives 1.032 g/cm3",
+    "I_eV": 68.7,
+    "radiation_length_g_cm2": 43.79,
+    "source": "https://pdg.lbl.gov/2024/AtomicNuclearProperties/HTML/polystyrene.html",
+    "note": "I and radiation length describe the table substance. Structural bulk densities/ranges are scenario assumptions unless independently measured."
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "version": 1,
+  "title": "Generic four-level building",
+  "description": "Hypothetical homogeneous floor stack.",
+  "sources": [
+    "MIT 8.13 CosmicWatch manual (2024), sections 4.2, 5.2-5.3."
+  ],
+  "detector": {
+    "orientation": "vertical",
+    "face_cm": [
+      5,
+      5
+    ],
+    "thickness_cm": 1,
+    "separation_cm": 3,
+    "offset_cm": [
+      0,
+      0
+    ],
+    "threshold_mev": 0.25,
+    "efficiency": [
+      1,
+      1
+    ]
+  },
+  "detector_basis": "Face and thickness verified from manual. Separation (active center to center), efficiency, and MIP-equivalent threshold assumed. Measure these on the actual pair.",
+  "source": {
+    "soft_scale": 1.0
+  },
+  "materials": {
+    "concrete": {
+      "density_g_cm3": 2.3
+    }
+  },
+  "solids": [
+    {
+      "id": "floor_1",
+      "kind": "floor",
+      "center_m": [
+        0,
+        0,
+        3.2
+      ],
+      "size_m": [
+        30,
+        20,
+        0.15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "floor_2",
+      "kind": "floor",
+      "center_m": [
+        0,
+        0,
+        6.4
+      ],
+      "size_m": [
+        30,
+        20,
+        0.15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "floor_3",
+      "kind": "floor",
+      "center_m": [
+        0,
+        0,
+        9.600000000000001
+      ],
+      "size_m": [
+        30,
+        20,
+        0.15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "roof",
+      "kind": "roof",
+      "center_m": [
+        0,
+        0,
+        12.8
+      ],
+      "size_m": [
+        30,
+        20,
+        0.15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    }
+  ],
+  "positions": {
+    "level_1": {
+      "xyz_m": [
+        0,
+        0,
+        0.9
+      ],
+      "hours": 24,
+      "status": "assumed",
+      "note": "Upper scintillator midplane, local coordinates. Proposed position only."
+    },
+    "level_2": {
+      "xyz_m": [
+        0,
+        0,
+        4.1000000000000005
+      ],
+      "hours": 24,
+      "status": "assumed",
+      "note": "Upper scintillator midplane, local coordinates. Proposed position only."
+    },
+    "level_3": {
+      "xyz_m": [
+        0,
+        0,
+        7.300000000000001
+      ],
+      "hours": 24,
+      "status": "assumed",
+      "note": "Upper scintillator midplane, local coordinates. Proposed position only."
+    },
+    "level_4": {
+      "xyz_m": [
+        0,
+        0,
+        10.500000000000002
+      ],
+      "hours": 24,
+      "status": "assumed",
+      "note": "Upper scintillator midplane, local coordinates. Proposed position only."
+    }
+  },
+  "uncertainties": [
+    {
+      "paths": [
+        "/materials/concrete/density_g_cm3"
+      ],
+      "uniform": [
+        2.1,
+        2.5
+      ],
+      "status": "assumed",
+      "source": "Exploratory table-material bulk-density range, not a posterior."
+    },
+    {
+      "paths": [
+        "/solids/0/size_m/2",
+        "/solids/1/size_m/2",
+        "/solids/2/size_m/2"
+      ],
+      "uniform": [
+        0.1,
+        0.22
+      ],
+      "status": "assumed",
+      "source": "Same sampled thickness for this family; split paths into separate entries for independent errors."
+    },
+    {
+      "paths": [
+        "/solids/3/size_m/2"
+      ],
+      "uniform": [
+        0.08,
+        0.22
+      ],
+      "status": "assumed",
+      "source": "Same sampled thickness for this family; split paths into separate entries for independent errors."
+    }
+  ],
+  "verified": [],
+  "unknown": [
+    "All dimensions chosen for a model test."
+  ]
+}

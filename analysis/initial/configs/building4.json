@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "title": "Building 4 · original Main Group bay",
+  "description": "Four-level test section approximating a candidate interior stack. Floor count and spacing in this section require field confirmation.",
+  "sources": [
+    "MIT 8.13 CosmicWatch manual (2024), sections 4.2, 5.2-5.3.",
+    "https://archive.org/details/cu31924015396777",
+    "https://www.bscesjournal.org/wp-content/uploads/vol-68-No-2-01.pdf",
+    "https://web.mit.edu/facilities/construction/completed/pdsi.html",
+    "https://cdn.libraries.mit.edu/dissemination/diponline/AC0343/AC0343_SouvenirProgram.pdf",
+    "https://ist.mit.edu/sites/default/files/documents/public-map.pdf"
+  ],
+  "detector": {
+    "orientation": "vertical",
+    "face_cm": [
+      5,
+      5
+    ],
+    "thickness_cm": 1,
+    "separation_cm": 3,
+    "offset_cm": [
+      0,
+      0
+    ],
+    "threshold_mev": 0.25,
+    "efficiency": [
+      1,
+      1
+    ]
+  },
+  "detector_basis": "Face and thickness verified from manual. Separation (active center to center), efficiency, and MIP-equivalent threshold assumed. Measure these on the actual pair.",
+  "source": {
+    "soft_scale": 1.0
+  },
+  "materials": {
+    "concrete": {
+      "density_g_cm3": 2.3
+    },
+    "reinforced_concrete": {
+      "density_g_cm3": 2.41148
+    }
+  },
+  "solids": [
+    {
+      "id": "floor_1",
+      "kind": "floor",
+      "center_m": [
+        0,
+        0,
+        3.8
+      ],
+      "size_m": [
+        30,
+        20,
+        0.15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "reinforced_concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "floor_2",
+      "kind": "floor",
+      "center_m": [
+        0,
+        0,
+        7.6
+      ],
+      "size_m": [
+        30,
+        20,
+        0.15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "reinforced_concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "floor_3",
+      "kind": "floor",
+      "center_m": [
+        0,
+        0,
+        11.399999999999999
+      ],
+      "size_m": [
+        30,
+        20,
+        0.15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "reinforced_concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "roof",
+      "kind": "roof",
+      "center_m": [
+        0,
+        0,
+        15.2
+      ],
+      "size_m": [
+        30,
+        20,
+        0.15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "example_beam",
+      "kind": "beam",
+      "center_m": [
+        0,
+        3,
+        7.27
+      ],
+      "size_m": [
+        22,
+        0.4,
+        0.5
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "reinforced_concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    },
+    {
+      "id": "example_column",
+      "kind": "column",
+      "center_m": [
+        5,
+        3,
+        7.5
+      ],
+      "size_m": [
+        0.5,
+        0.5,
+        15
+      ],
+      "rotation_deg": [
+        0,
+        0,
+        0
+      ],
+      "material": "reinforced_concrete",
+      "status": "assumed",
+      "source": "Assumed rectangular test volume; no as-built section."
+    }
+  ],
+  "positions": {
+    "upper": {
+      "xyz_m": [
+        0,
+        0,
+        12.3
+      ],
+      "hours": 24,
+      "status": "assumed",
+      "note": "Upper scintillator midplane, local coordinates. Proposed position only."
+    },
+    "middle": {
+      "xyz_m": [
+        0,
+        0,
+        8.5
+      ],
+      "hours": 24,
+      "status": "assumed",
+      "note": "Upper scintillator midplane, local coordinates. Proposed position only."
+    },
+    "lower": {
+      "xyz_m": [
+        0,
+        0,
+        1
+      ],
+      "hours": 24,
+      "status": "assumed",
+      "note": "Upper scintillator midplane, local coordinates. Proposed position only."
+    }
+  },
+  "uncertainties": [
+    {
+      "paths": [
+        "/materials/concrete/density_g_cm3"
+      ],
+      "uniform": [
+        2.1,
+        2.5
+      ],
+      "status": "assumed",
+      "source": "Exploratory table-material bulk-density range, not a posterior."
+    },
+    {
+      "paths": [
+        "/materials/reinforced_concrete/density_g_cm3"
+      ],
+      "uniform": [
+        2.25,
+        2.6
+      ],
+      "status": "assumed",
+      "source": "Exploratory table-material bulk-density range, not a posterior."
+    },
+    {
+      "paths": [
+        "/solids/0/size_m/2",
+        "/solids/1/size_m/2",
+        "/solids/2/size_m/2"
+      ],
+      "uniform": [
+        0.1,
+        0.22
+      ],
+      "status": "assumed",
+      "source": "Same sampled thickness for this family; split paths into separate entries for independent errors."
+    },
+    {
+      "paths": [
+        "/solids/3/size_m/2"
+      ],
+      "uniform": [
+        0.08,
+        0.22
+      ],
+      "status": "assumed",
+      "source": "Same sampled thickness for this family; split paths into separate entries for independent errors."
+    }
+  ],
+  "verified": [
+    "Original Main Group reinforced-concrete framing, masonry enclosure; 2007 PDSI changed parts of 4. Historical evidence is for the group, not an individual slab schedule."
+  ],
+  "unknown": [
+    "Slab thickness, floor-to-floor spacing, bay, roof, partitions, renovation boundaries, beam/column sizes and locations."
+  ],
+  "plan_envelope": {
+    "status": "estimated",
+    "map_x_span_m": 49.6,
+    "map_y_span_m": 126.2,
+    "reading_allowance_m": 3,
+    "source": "https://ist.mit.edu/sites/default/files/documents/public-map.pdf",
+    "method": "Measure labeled gray footprint bounding box on FIS campus map (2024-12-16). Scale bar is 500 ft. Map-axis spans include any wings and courtyards; local test solids do not fill this envelope."
+  },
+  "parameter_evidence": {
+    "solid.size_m.x_y": "Assumed local bay extent or wall width; public outer envelope recorded separately.",
+    "solid.size_m.z": "Assumed; no measured local slab, roof, wall or beam thickness.",
+    "solid.center_m.z": "All bay elevations and four local test levels assumed.",
+    "solid.center_m.x_y_and_rotation_deg": "Assumed local coordinates in a hypothetical stack.",
+    "positions.xyz_m": "Assumed until field survey.",
+    "materials.density_g_cm3": "Reference or proxy; no MIT-site specimen measured.",
+    "detector.face_cm_and_thickness_cm": "Verified nominal manual dimensions.",
+    "detector.other": "Assumed unless recorded in the run log."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "fit_scale": 1.0,
+  "fit_target": "pressure_and_temperature",
+  "fit_rays": 262144,
+  "fit_seed": 813,
+  "verification_rays": 524288,
+  "verification_seeds": [
+    4271,
+    5881
+  ],
+  "all_runs_count_deviance_at_fixed_fits": 39.155130512927826,
+  "tilted_holdout_predicted_hz": 0.13805378475664162,
+  "tilted_mc_se_hz": 0.00013009877878580333,
+  "tilted_holdout_observed_hz": 0.15301095990215333,
+  "tilted_observed_ratio": 0.943120522442461,
+  "tilted_midplane_ratio": 0.8498282154245266,
+  "tilted_full_volume_slab_ratio": 0.8615335262482923,
+  "tilted_full_volume_ratio_mc_se": 7.21394785955575e-05,
+  "tilt_midplane_ratio_span_within_baker_vertical_1pct": [
+    0.8508775848188846,
+    0.8510541516691609
+  ],
+  "tilt_midplane_near_zero_roof_hz": 0.14900379832821298,
+  "tilt_midplane_near_zero_roof_mc_se_hz": 0.0002820587337630723,
+  "thin_roof_sensitivity": {
+    "roof_intervals_cm": [
+      8,
+      25
+    ],
+    "hayden_ratio_span": [
+      0.9677503488928266,
+      1.033324349760317
+    ],
+    "junior_lab_ratio_span": [
+      0.9413611780155418,
+      1.0021987284064253
+    ]
+  }
+}

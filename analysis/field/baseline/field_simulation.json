@@ -1,0 +1,163 @@
+{
+  "n_mc_rays": 262144,
+  "seed": 813,
+  "absolute_open_hz": {
+    "value": 0.17530271794904784,
+    "mc_se": 0.0003189475571569736
+  },
+  "absolute_baker_efficiency_like_scale": 0.9593315263406129,
+  "predictions": {
+    "B09": {
+      "absolute_muon_rate_hz": {
+        "value": 0.1691220935378215,
+        "mc_se": 0.000307048346797245
+      },
+      "ratio_to_baker": {
+        "value": 1.0,
+        "paired_mc_se": 0.0
+      },
+      "baker_scaled_rate_hz": 0.1622441561315582,
+      "scaled_coincidences_in_field_exposure": 11170.153339429167,
+      "scaled_poisson_reference_and_mc_se_hz": 0.0007347610420353879,
+      "observed_count": 11204,
+      "observed_rate_hz": 0.16273577184311716,
+      "count_minus_predicted": 33.84666057083268
+    },
+    "H11": {
+      "absolute_muon_rate_hz": {
+        "value": 0.16912209353782148,
+        "mc_se": 0.0003070483467972449
+      },
+      "ratio_to_baker": {
+        "value": 0.9999999999999999,
+        "paired_mc_se": 3.7343919918942376e-19
+      },
+      "baker_scaled_rate_hz": 0.16224415613155818,
+      "scaled_coincidences_in_field_exposure": 9133.731335810307,
+      "scaled_poisson_reference_and_mc_se_hz": 0.0007347610420353878,
+      "observed_count": 8209,
+      "observed_rate_hz": 0.14581798267507323,
+      "count_minus_predicted": -924.7313358103074,
+      "conditional_against_model": {
+        "ratio": 0.8987564554056074,
+        "ratio_ci95": [
+          0.8778798975560835,
+          0.9200400957143433
+        ],
+        "ratio_se": 0.010722242568824744,
+        "conditional_p": 1.3910741050564693e-19,
+        "signed_root_deviance": -9.061047332126314,
+        "null_ratio": 0.9999999999999999
+      }
+    },
+    "B12": {
+      "absolute_muon_rate_hz": {
+        "value": 0.14384508662099788,
+        "mc_se": 0.0002717503428134489
+      },
+      "ratio_to_baker": {
+        "value": 0.8505398887391917,
+        "paired_mc_se": 0.0006508646344371926
+      },
+      "baker_scaled_rate_hz": 0.13799512650471957,
+      "scaled_coincidences_in_field_exposure": 3413.6568490891364,
+      "scaled_poisson_reference_and_mc_se_hz": 0.000633802506425253,
+      "observed_count": 3812,
+      "observed_rate_hz": 0.15409792064376746,
+      "count_minus_predicted": 398.34315091086364,
+      "conditional_against_model": {
+        "ratio": 0.9497902686788591,
+        "ratio_ci95": [
+          0.9187563056318712,
+          0.9816437294769935
+        ],
+        "ratio_se": 0.0159733981377072,
+        "conditional_p": 1.0103792603094927e-10,
+        "signed_root_deviance": 6.460644220002244,
+        "null_ratio": 0.8505398887391917
+      }
+    },
+    "J13": {
+      "absolute_muon_rate_hz": {
+        "value": 0.1643182593993095,
+        "mc_se": 0.0002980190645964652
+      },
+      "ratio_to_baker": {
+        "value": 0.9715954666949667,
+        "paired_mc_se": 3.7905498543650087e-06
+      },
+      "baker_scaled_rate_hz": 0.15763568659517233,
+      "scaled_coincidences_in_field_exposure": 11552.49790329927,
+      "scaled_poisson_reference_and_mc_se_hz": 0.0007138907624449915,
+      "observed_count": 10845,
+      "observed_rate_hz": 0.14798176424134316,
+      "count_minus_predicted": -707.4979032992705,
+      "conditional_against_model": {
+        "ratio": 0.9120930316981635,
+        "ratio_ci95": [
+          0.8932286622709051,
+          0.9312918627175036
+        ],
+        "ratio_se": 0.00968356958986914,
+        "conditional_p": 2.157916826952676e-09,
+        "signed_root_deviance": -5.99240830680988,
+        "null_ratio": 0.9715954666949667
+      }
+    },
+    "B17": {
+      "absolute_muon_rate_hz": {
+        "value": 0.1691220935378215,
+        "mc_se": 0.000307048346797245
+      },
+      "ratio_to_baker": {
+        "value": 1.0,
+        "paired_mc_se": 0.0
+      },
+      "baker_scaled_rate_hz": 0.1622441561315582,
+      "scaled_coincidences_in_field_exposure": 37587.846660570816,
+      "scaled_poisson_reference_and_mc_se_hz": 0.0007347610420353879,
+      "observed_count": 37554,
+      "observed_rate_hz": 0.16209806042855684,
+      "count_minus_predicted": -33.84666057081631
+    }
+  },
+  "acceptance_validation": [
+    {
+      "separation_cm": 3.0,
+      "tilt_deg": 0.0,
+      "cos2_aperture_cm2_sr_mc": {
+        "value": 20.378714146607436,
+        "mc_se": 0.036408311881703875
+      },
+      "cos2_aperture_cm2_sr_quadrature": 20.404826175188592
+    },
+    {
+      "separation_cm": 3.0,
+      "tilt_deg": 25.0,
+      "cos2_aperture_cm2_sr_mc": {
+        "value": 17.4252156862077,
+        "mc_se": 0.03240083285490349
+      },
+      "cos2_aperture_cm2_sr_quadrature": 17.424759448724853
+    },
+    {
+      "separation_cm": 2.0,
+      "tilt_deg": 75.0,
+      "cos2_aperture_cm2_sr_mc": {
+        "value": 7.720562668487407,
+        "mc_se": 0.01909124080453772
+      },
+      "cos2_aperture_cm2_sr_quadrature": 7.690259714040614
+    }
+  ],
+  "baker_lower_over_upper_for_repeat_experiment": {
+    "value": 0.8794238215099299,
+    "paired_mc_se": 2.723570352467209e-05
+  },
+  "common_scale_gof": {
+    "scale": 0.9430847493906315,
+    "deviance": 165.08535583945013,
+    "dof": 4,
+    "asymptotic_p": 1.1859840550383252e-34
+  }
+}

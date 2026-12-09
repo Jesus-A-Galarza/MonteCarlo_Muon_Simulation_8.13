@@ -1,0 +1,164 @@
+\chapter{Reproducibility, uncertainty ledger, and source records}\label{log:repro}
+\noindent\textbf{Experiment log file:} \path{logs/13_reproducibility_and_uncertainties.tex}\par
+\subsection*{Objectives}
+Make the project history traceable to event files, analysis programs, numerical outputs, and explicit assumptions. Preserve what can be reproduced and identify missing records that cannot be reconstructed.
+\subsection*{Procedure and apparatus}
+Replay the native reduction, compare the archived counts and exposures, re-evaluate statistical diagnostics, preserve code/data hashes, and keep a distinction between counting intervals, MC precision, and physical systematics.
+\input{diagrams/analysis.tex}
+\noindent\textit{Diagram reconstructed from the recorded arrangement and manual; dimensions marked nominal were not measured for the uploaded pair.}
+
+\section{2026-12-04: Separate quantified errors from unresolved systematic effects}\label{entry:uncertainties}
+\entrymeta{logs/13_reproducibility_and_uncertainties.tex}{reconstruction}
+\begin{center}
+\small
+\begin{tabular}{p{33mm}p{62mm}p{49mm}}
+\toprule
+Contribution & Treatment & What is known \\
+\midrule
+Coincidence counting & Independent Poisson counts; exact rate-ratio intervals & Quantified, conditional on exposure \\
+Shared Baker reference & Counts and effective exposures pooled, not mean rates & Included in each ratio; comparisons correlated \\
+Clock / endpoints & Manual about 1 min/day; no separate stop timestamp & Scale about 0.069 percent; not calibrated \\
+Logging/partner busy time & All logged trigger busy times subtracted & Logging correction quantified; partner unknown \\
+Pressure correction & External coefficient and pressure proxy & Scenario scan; no exact local calibration \\
+Atmospheric temperature & Regional column proxy, adopted alpha & Scenario scan; broad within-run constraint \\
+SiPM gain / threshold & Board proxy and coarse conditional checks & Calibration/systematic distribution unavailable \\
+Spacing, tilt, alignment & Nominal 3 cm centers, approximate 25 degrees & Strong sensitivity; measured errors unavailable \\
+Source and particle mixture & Muon-only source; illustrative soft-source scans & Uncalibrated low-energy/mixed-component systematics \\
+Building assemblies & Concrete-equivalent local sections & No surveyed local material column \\
+CSDA / detector response & Mean ranges and idealized deposition gate & Straggling/scattering/response omitted \\
+MC integration & Seeded standard errors and independent integration & Numerical precision only \\
+Exploratory testing & Four-test Holm family; other scans identified & No claim of global correction for all explorations \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Counting-only intervals answer what repeated counting would do if the adopted exposure and response were fixed.
+They are not total error bars on material thickness or evidence for a unique mechanism. A small MC error can coexist
+with a poor physical prediction. The vertical fits use their own targets, whereas the tilted run offers a separate,
+imperfectly surveyed predictive check. No single combined roof uncertainty is reported because the missing geometry,
+gain, and composition constraints would make such a number unjustified.
+
+The present record supports a repeatable weather-standardized Baker reference, lower rates at Hayden and Junior Lab,
+an exploratory concentration of the Hayden rate gap below 40 mV, an adjusted Junior Lab full-spectrum contrast, and a
+nominal tilt-rate mismatch. It does not measure building mass uniquely, demonstrate that temperature has zero effect,
+or establish that all remaining differences are caused by material overhead. These are the interpretation limits carried
+forward from the recorded analysis, rather than a replacement of the data with a tuned agreement claim.
+
+
+\section{2026-12-04: Audit the reconstruction and replay the preserved analysis}\label{entry:replay}
+\entrymeta{logs/13_reproducibility_and_uncertainties.tex}{reconstruction}
+
+The 4 December audit independently reread all five original event streams. It matched the corrected archive's five-minute
+live time, trigger counts, coincidence counts, and pressure interpolation. It also matched all twelve-bin pulse counts
+and all board-temperature-by-pulse arrays. The four likelihood-ratio shape statistics and Holm values were recalculated.
+The source counts total 71,624 and the live exposure totals 127.164348 hours. A fresh isolated replay of the preserved reduction and weather programs matched all numerical values in the archived five-minute and run tables exactly. The original 27-test suite was also rerun on 4 December and passed; that is a new verification, separate from the source-stated 17 November checkpoint. The new fixed-exposure deficit bootstrap
+is explicitly dated as an audit addition, not an earlier result.
+
+\textbf{Repository layout.} The notebook source lives in \path{notebook/} with its entry files, diagrams, and vector figures.
+The five original streams are gzip compressed in \path{data/raw/}. Their original names, analysis filenames, acquisition
+times, and uncompressed checksums are in \path{data/raw_file_manifest.json}.
+For the first Baker stream, the original November-10 filename identifies the event bytes and the November-9 alias
+selects the corrected weather window.
+
+The original field programs are preserved without scientific edits in \path{analysis/field/}. The following sequence runs
+them in an isolated copy so that archived baseline/results snapshots remain unchanged:
+\begin{lstlisting}[language=bash]
+python -m pip install -r requirements.txt
+python analysis/replay_field.py
+\end{lstlisting}
+The replay helper verifies all five SHA-256 hashes, creates the corrected aliases, and runs the event reduction and
+weather-exposure code. Its optional \texttt{--fit-roofs} flag also runs the roof scan and independent integrations.
+The original numerical commands in the isolated field copy are
+\begin{lstlisting}[language=bash]
+python analyze_field.py --input logs --weather weather/KBOS_raw.csv --output baseline
+python check_environment.py
+python fit_roofs.py
+\end{lstlisting}
+The roof scan uses 262,144 rays per curve point, seed 813; verification uses 524,288 rays per seed at 4271 and 5881.
+Its outputs should be compared within the stated MC integration errors; changing numerical-library versions can produce
+small differences. Original dependencies and current audit versions are in \path{data/software_environment.json}.
+
+The independent pulse audit and plot source is \path{analysis/audit_data.py}. Its outputs appear under
+\path{runs/field/audit/} after replay. See \path{docs/REPRODUCE.md} for the simulation checks and the notebook build.
+The original chord-kernel fitting program is absent, so its archived fraction vector can be audited, but a fully independent
+refit cannot be claimed. The mesh exploration requires its external OBJ tile and GDAL.
+
+
+\section{2026-12-04: Index the analysis records and preserve corrections}\label{entry:fileindex}
+\entrymeta{logs/13_reproducibility_and_uncertainties.tex}{reconstruction}
+
+The following paths are relative to the repository. The archive manifest records the included paths, sizes, and hashes.
+The original manual and map tile are identified in \path{data/external_source_checksums.csv}.
+\begin{longtable}{p{70mm}p{76mm}}
+\toprule File or directory & Role \\ \midrule\endhead
+\path{data/raw_file_manifest.json} & Acquisition manifest, corrected aliases, five raw-event hashes and compressed files \\
+\path{analysis/field/analyze_field.py} & Native schema, continuity checks, all-trigger dead time, cut and rate reduction \\
+\path{analysis/field/check_environment.py} & Sounding quality rules, UTC interpolation, correction exposures, sensitivity studies \\
+\path{analysis/field/simulate_field.py} & Forward site response and finite-volume alternative \\
+\path{analysis/field/fit_roofs.py} & Vertical fit grid, inverse interpolation, independent numerical checks, tilt holdout \\
+\path{analysis/field/cw/} & Source intensity, material tables, geometry, detector, transport, statistics \\
+\path{analysis/field/configs/} & Original assumed building / detector scenarios \\
+\path{analysis/field/fitted_configs/} & Retained fitted vertical configurations \\
+\path{analysis/field/baseline/} & Corrected raw and pressure-only reduction, five-minute and hourly tables \\
+\path{analysis/field/results/} & Corrected environmental exposures, roof fits, held-out predictions and field checks \\
+\path{analysis/field/weather/} & Original external pressure, sounding, Kp and neutron-monitor records \\
+\path{analysis/initial/docs/} & Dated original geometry/access and physics/validation records \\
+\path{analysis/initial/results/} & Initial feasibility, source, material, acceptance and absorber checks \\
+\path{analysis/scenarios/} & Later finite-area and mesh exploration sources and archived output tables \\
+\path{data/notebook_audit.json} & New 4 December cross-checks and uncertainty calculation \\
+\path{data/all_pulse_counts.csv} & Every interval count for the five streams and pooled vertical Baker \\
+\path{data/archived_tilt_transfer.csv} & Saved chord-model prediction vector, without invented fit provenance \\
+\path{data/shape_tests_audit.csv} & Recomputed common-shape tests and four-test Holm adjustment \\
+\path{data/archive_manifest.csv} & Scientific source paths, byte sizes and SHA-256 checksums \\
+\bottomrule
+\end{longtable}
+
+\textbf{Corrections retained in the record.} First Baker is B09 under the corrected manifest even though the original raw
+filename says November 10. The pilot is B12, not an extra run. \texttt{ADC1}/\texttt{ADC2} are gain channels, not two
+detectors. Atmospheric temperature came from IEM rawinsondes, not Wyoming. Early Baker's 1010.6 hPa is a run mean,
+not its initial pressure. The final unit-scale Junior Lab roof is 86 cm, not an older 87 cm summary value. Neutron-monitor
+departures relative to pooled Baker reach about 1.43 percent, rather than every run being within one percent. Sub-one-percent
+vertical residuals are calibration results, and board-temperature overlap does not exclude all gain effects.
+
+
+\section{2026-12-04: Record external sources used by the process}\label{entry:sources}
+\entrymeta{logs/13_reproducibility_and_uncertainties.tex}{reconstruction}
+
+This is a provenance register of the experiment's actual inputs and archived benchmark sources, not a new literature
+review. Historical source-check dates are retained where the archive explicitly records them; the current reconstruction
+does not claim that every public link was retrieved during the original analysis session.
+\begin{enumerate}[leftmargin=*,itemsep=5pt]
+\item \textbf{CosmicWatch manual supplied with the data.} \path{CosmicWatchLabManual.pdf}, git date 2024-09-16,
+sections 4.1--4.2 (SiPM/response), 5.2--5.3 (fields and coincidence), 7.3 (example roof/indoor response), 7.6 (pressure).
+This record uses the uploaded edition. Public project: \url{https://github.com/spatrick/CosmicWatch-Desktop-Muon-Detector-v3}.
+\item \textbf{Source model.} Guan et al., 2015, equations 2--3:
+\url{https://arxiv.org/abs/1509.06176}. Archived implementation is \path{cw/source.py} in the field package.
+\item \textbf{Surface angular approximation.} PDG 2022 Cosmic Rays, section 30.3.1, printed page 8:
+\url{https://pdgweb.lbl.gov/2022/reviews/rpp2022-rev-cosmic-rays.pdf}.
+\item \textbf{Muon stopping/range tables.} Groom, Mokhov and Striganov, and PDG material data:
+\url{https://pdg.lbl.gov/2024/AtomicNuclearProperties/}. Actual numerical inputs and material proxies are bundled in
+\path{analysis/field/cw/tables/} and \path{cw/materials.json}. These tables are required model inputs, not new measurements.
+\item \textbf{Geometric-factor reference.} Sullivan, 1971:
+\url{https://doi.org/10.1016/0029-554X(71)90033-4}.
+\item \textbf{External benchmarks.} BESS surface spectrum:
+\url{https://arxiv.org/abs/astro-ph/0205344}; water-tower absorber, Jourde et al.:
+\url{https://doi.org/10.1038/srep23054}. Their extracted comparison tables are preserved in the initial archive.
+\item \textbf{Historical pressure / outside weather.} IEM ASOS, station BOS:
+\url{https://mesonet.agron.iastate.edu/request/download.phtml?network=MA_ASOS}.
+Use UTC dates covering 9--21 November 2026, routine hourly reports, and field \texttt{mslp}; saved raw CSV is authoritative.
+\item \textbf{Atmospheric soundings.} IEM rawinsonde archive:
+\url{https://mesonet.agron.iastate.edu/archive/raob/}; KOKX primary, KGYX/KALB alternatives and coverage checks.
+Fields are \texttt{validUTC}, \texttt{pressure\_mb}, and \texttt{tmpc}.
+\item \textbf{Mass-temperature motivation.} Mendonca et al., JGR Space Physics (2019):
+\url{https://doi.org/10.1029/2019JA026651}. The rounded adopted alpha is a scenario assumption for this pair.
+\item \textbf{Geomagnetic / cosmic-variability checks.} GFZ Kp:
+\url{https://kp.gfz.de/en/data}; NMDB:
+\url{https://www.nmdb.eu/nest/help.php}. Monitor data are Newark and Oulu, with teams acknowledged in the original
+archive. Their response is not identical to the muon telescope response.
+\item \textbf{Building research.} Exact historical links, access failures, and verified/assumed distinctions are retained in
+\path{analysis/initial/docs/buildings_and_access.md}. This is the source of the 12/17 November research checkpoints.
+The public floor-plan route was \url{https://floorplans.mit.edu/}; no authenticated plans were accessed.
+\item \textbf{Notebook organization checked on 4 December.} MIT Junior Lab notebook guidance:
+\url{https://web.mit.edu/8.13/www/JLIntroFiles/JLNotebooks.pdf}. The present notebook is explicitly retrospective and
+does not replace missing contemporaneous observations or signatures.
+\end{enumerate}

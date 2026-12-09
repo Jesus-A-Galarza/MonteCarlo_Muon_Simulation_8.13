@@ -1,0 +1,132 @@
+\chapter{Pulse-height response, rate deficits, and shape tests}\label{log:spectrum}
+\noindent\textbf{Experiment log file:} \path{logs/09_pulse_spectra.tex}\par
+\subsection*{Objectives}
+Determine where in recorded pulse height the site-rate differences occur, and distinguish a change of total normalization from a change of the normalized pulse distribution.
+\subsection*{Procedure and apparatus}
+Count the same twelve voltage intervals in each coincidence stream, use the common weather exposure for rate comparisons, calculate the Hayden deficit composition, and compare normalized spectra using conditional multinomial likelihood tests with Holm adjustment.
+\input{diagrams/analysis.tex}
+\noindent\textit{Diagram reconstructed from the recorded arrangement and manual; dimensions marked nominal were not measured for the uploaded pair.}
+
+\section{2026-12-04: Recover the inclusive voltage bins and audit all pulse counts}\label{entry:pulse_bins}
+\entrymeta{logs/09_pulse_spectra.tex}{reconstruction}
+
+\textbf{Original spectrum-analysis date:} unrecorded. The audit on 4 December counted the pulse intervals directly from
+all five native streams and matched the saved analysis count arrays. Results are in \path{data/all_pulse_counts.csv}.
+The inclusive sample is every row with \texttt{Coincident=1}; there is no 40 mV cut on that sample.
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Interval mV & B09 & B17 & Baker pooled & Hayden & JLab & Tilt \\
+\midrule
+$<10$ & 411 & 1,650 & 2,061 & 308 & 393 & 150 \\
+10--15 & 492 & 1,731 & 2,223 & 380 & 444 & 175 \\
+15--20 & 344 & 1,088 & 1,432 & 217 & 324 & 113 \\
+20--25 & 774 & 2,507 & 3,281 & 542 & 704 & 256 \\
+25--30 & 1,182 & 3,837 & 5,019 & 827 & 1,182 & 368 \\
+30--35 & 1,691 & 5,650 & 7,341 & 1,251 & 1,640 & 577 \\
+35--40 & 1,893 & 6,220 & 8,113 & 1,285 & 1,849 & 605 \\
+40--50 & 1,856 & 6,448 & 8,304 & 1,514 & 1,890 & 688 \\
+50--60 & 1,065 & 3,644 & 4,709 & 775 & 1,046 & 374 \\
+60--80 & 789 & 2,529 & 3,318 & 589 & 761 & 274 \\
+80--100 & 321 & 1,098 & 1,419 & 248 & 333 & 115 \\
+$\geq100$ & 386 & 1,152 & 1,538 & 273 & 279 & 117 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Pulse height is a detector-response measurement related to deposited energy, optical collection, SiPM gain, and
+electronics. It is not the muon's incident kinetic energy. For a minimum-ionizing particle, a longer path in the scintillator
+can give a larger pulse without a larger incoming muon energy. Threshold response and a changing non-muon component
+can also alter the spectrum. A coincidence flag improves muon purity but does not measure every event's particle species.
+
+Intervals are half-open and have unequal widths; the plotted event fraction in a bin is \(f_j=n_j/N\), not a probability
+density per mV. The usual conditional standard error \(\sqrt{f_j(1-f_j)/N}\) describes a single bin; fractions in the same
+histogram are negatively correlated because they sum to one. Binwise count-rate ratios use disjoint Poisson counts and
+the shared-reference uncertainty. Main rate plots use exact ratio intervals, while some diagnostic per-bin bars use
+the large-count approximation.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\linewidth]{figures/pulse_shapes_and_bin_ratios.pdf}
+\caption{Normalized pulse fractions and weather-standardized per-bin rate ratios. Bars are one counting standard deviation; the shared Baker reference correlates different site comparisons. Reconstructed 2026-12-04.}
+\end{figure}
+
+
+\section{2026-12-04: Locate the Hayden deficit and reconstruct the 76 percent estimator}\label{entry:deficit}
+\entrymeta{logs/09_pulse_spectra.tex}{reconstruction}
+
+``Deficit'' means the difference in exposure-normalized coincidence rates relative to Baker:
+\[
+ D=R_{B,\rm all}-R_{H,\rm all}=0.01717954\ \mathrm{Hz}.
+\]
+It does not assume a physical cause. In particular, it is not automatically the number of muons stopped by the roof.
+The data allow the rate difference to be decomposed into voltage intervals. For a 40 mV boundary,
+\[
+ F_{<40}=\frac{R_{B,<40}-R_{H,<40}}{R_{B,\rm all}-R_{H,\rm all}}
+       =\frac{0.013062997}{0.017179541}=0.76038.
+\]
+The low/high counts are 29,470/19,288 at Baker and 4,810/3,399 at Hayden. Each is divided by its run/site effective
+exposure before taking differences; directly subtracting counts from unequal exposures would be incorrect.
+The high-pulse rate difference is 0.00411654 Hz. Thus 76 percent of the observed rate gap is contributed by pulses below
+40 mV, not 76 percent of all Baker events lost at Hayden. The overall Hayden rate reduction is about 10.6 percent.
+
+For an exposure-normalized Baker total of 100, the below-40 contribution changes from 60.44 to about 52.39 and the
+above-40 contribution from 39.56 to about 37.02. Their decreases are about 8.05 and 2.54, summing to the total 10.59.
+The baseline below-40 fraction is already 60.44 percent, which is relevant when interpreting the concentration of the deficit.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\linewidth]{figures/hayden_deficit_and_uncertainty.pdf}
+\caption{Per-bin Baker-minus-Hayden rate differences and a new 2026-12-04 counting-only bootstrap for their below-40 share. The bootstrap is an audit addition; its creation date is not assigned to an earlier analysis session.}
+\end{figure}
+For this reconstruction, a new fixed-exposure Poisson bootstrap was executed on 4 December: 150,000 independent draws of the four disjoint low/high counts, seed 8131204. Recompute the full ratio on every draw so that covariance between its numerator and denominator is retained. The central estimate is 76.04\%, with bootstrap standard deviation 5.46 percentage points and 95 percent percentile interval [66.06, 87.49]\%.
+The interval is conditional on the archived weather exposures and does not include gain, geometry, composition,
+coefficient, or selection uncertainty. Since it is a ratio of noisy differences, the estimator is not clipped to [0,1].
+The 40 mV boundary is an exploratory diagnostic; it was not established as a muon-purity or energy calibration.
+
+
+\section{2026-12-04: Test full-spectrum shape differences and apply Holm adjustment}\label{entry:holm}
+\entrymeta{logs/09_pulse_spectra.tex}{reconstruction}
+
+The shape test asks whether two experimental samples have the same twelve pulse-bin probabilities after their totals
+are allowed to differ. It is not a test of the simulation. For sample \(a\), bin \(j\), and pooled bin estimate \(\hat f_j\),
+\[
+ \hat f_j=\frac{n_{1j}+n_{2j}}{N_1+N_2},\qquad
+ G=2\sum_{a=1}^{2}\sum_{j=1}^{12}n_{aj}\ln\frac{n_{aj}}{N_a\hat f_j}.
+\]
+Under the common-shape null the large-count reference distribution is \(\chi^2_{11}\).
+The smallest expected cell count in these comparisons exceeds 100, so sparse cells do not undermine this approximation.
+These p-values quantify how unusual an equal-or-larger statistic would be under the specified null, not the probability
+that the null or a material-attenuation mechanism is true.
+
+Four comparisons are treated as one exploratory family. Sort their raw values \(p_{(1)}\leq\cdots\leq p_{(4)}\), multiply
+them by 4, 3, 2, and 1, and take successive running maxima, capped at one:
+\[
+ p^{\rm Holm}_{(i)}=\min\left(1,\max_{k\leq i}\{(4-k+1)p_{(k)}\}\right).
+\]
+This controls the family-wise false-positive error under arbitrary dependence, including the shared Baker reference,
+for this specified four-test family. It does not adjust all exploratory threshold scans and other checks in the project.
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Comparison & G statistic & df & Raw p & Holm p \\
+\midrule
+Hayden / Baker & 21.6344 & 11 & 0.027363 & 0.064229 \\
+Junior Lab / Baker & 29.7645 & 11 & 0.001725 & 0.006901 \\
+Tilt / vertical Baker & 6.6326 & 11 & 0.828007 & 0.828007 \\
+Late / early Baker & 22.4060 & 11 & 0.021410 & 0.064229 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Only Junior Lab/Baker remains below 0.05 after this four-test adjustment. Its evidence comes from the whole twelve-bin
+distribution, including tail fractions; it is not simply a lower total rate. The below-10 mV fractions are about 3.62 percent
+at Junior Lab and 4.23 percent at Baker, and the at-least-100 mV fractions about 2.57 and 3.15 percent. An aggregate
+at-least-40 fraction can be similar even when the detailed shape differs.
+
+The tilted sample's raw p of 0.828 means these counts do not resolve a twelve-bin shape difference from vertical Baker.
+It does not show that the tilt effect is absent, because shape and total rate are distinct observables and B12 has fewer
+counts. Hayden's 76-percent deficit composition is a descriptive estimate; it should not be presented as a separately
+strong adjusted full-spectrum shape discovery. The adjusted Hayden shape p is 0.0642 for this family.

@@ -1,0 +1,32 @@
+test_matched_reference_and_pressure (test_compare.ComparisonTests.test_matched_reference_and_pressure) ... ok
+test_zero_and_pulse_cut (test_compare.ComparisonTests.test_zero_and_pulse_cut) ... ok
+test_feasibility (test_physics.CountingTests.test_feasibility) ... ok
+test_native_file (test_physics.CountingTests.test_native_file) ... ok
+test_partial_and_gap (test_physics.CountingTests.test_partial_and_gap) ... ok
+test_small_counts (test_physics.CountingTests.test_small_counts) ... ok
+test_acceptance_independent (test_physics.DetectorTests.test_acceptance_independent) ... ok
+test_accidentals (test_physics.DetectorTests.test_accidentals) ... ok
+test_events_vs_conditional (test_physics.DetectorTests.test_events_vs_conditional) ... ok
+test_interplane_absorber (test_physics.DetectorTests.test_interplane_absorber) ... ok
+test_rate_reduction_efficiency (test_physics.DetectorTests.test_rate_reduction_efficiency) ... ok
+test_reproducibility_and_convergence (test_physics.DetectorTests.test_reproducibility_and_convergence) ... ok
+test_uncertainty_linkage (test_physics.DetectorTests.test_uncertainty_linkage) ... ok
+test_detector_moves (test_physics.GeometryTests.test_detector_moves) ... ok
+test_known_and_parallel (test_physics.GeometryTests.test_known_and_parallel) ... ok
+test_occupied_and_grid_mask (test_physics.GeometryTests.test_occupied_and_grid_mask) ... ok
+test_overlap_air_void_layers (test_physics.GeometryTests.test_overlap_air_void_layers) ... ok
+test_rotation (test_physics.GeometryTests.test_rotation) ... ok
+test_equal_configs (test_physics.PhysicsTests.test_equal_configs) ... ok
+test_flux_integral (test_physics.PhysicsTests.test_flux_integral) ... ok
+test_mass_thickness_degeneracy (test_physics.PhysicsTests.test_mass_thickness_degeneracy) ... ok
+test_monotonic (test_physics.PhysicsTests.test_monotonic) ... ok
+test_open_and_thin (test_physics.PhysicsTests.test_open_and_thin) ... ok
+test_ordered_forward_inverse (test_physics.PhysicsTests.test_ordered_forward_inverse) ... ok
+test_pdg_numeric_anchors (test_physics.PhysicsTests.test_pdg_numeric_anchors) ... ok
+test_range_interpolation_and_stopping (test_physics.PhysicsTests.test_range_interpolation_and_stopping) ... ok
+test_source_soft_recovery (test_physics.PhysicsTests.test_source_soft_recovery) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.644s
+
+OK

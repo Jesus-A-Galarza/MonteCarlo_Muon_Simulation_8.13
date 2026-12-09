@@ -1,0 +1,111 @@
+\chapter{Campaign setup and provenance}\label{log:campaign}
+\noindent\textbf{Experiment log file:} \path{logs/00_campaign_setup.tex}\par
+\subsection*{Objectives}
+Determine whether coincidence rates and pulse-height distributions differ between the recorded MIT locations, and test whether a geometrical muon-transport model calibrated on vertical runs predicts an approximately $25^\circ$ tilted run. The original motivation was building shadow mapping. The obtainable result is a comparison of detector responses and a test of the model assumptions; the existing data do not uniquely determine roof thickness or material composition.
+\subsection*{Procedure and apparatus}
+Use the existing two-detector coincidence recordings at Baker, Hayden, and Junior Lab. Preserve the raw streams; recover elapsed time and logged busy time; compare rates at common atmospheric reference conditions; inspect the pulse spectrum and detector temperature; fit an explicitly assumed concrete-equivalent overburden and reserve the tilted run as a predictive check. No additional acquisition is recorded or assumed.
+\input{diagrams/apparatus.tex}
+\noindent\textit{Diagram reconstructed from the recorded arrangement and manual; dimensions marked nominal were not measured for the uploaded pair.}
+
+\section{2026-12-04: How this retrospective notebook is dated}\label{entry:provenance}
+\entrymeta{logs/00_campaign_setup.tex}{reconstruction}
+
+This notebook was reconstructed on 4 December 2026 from the supplied event files, saved Python programs, configuration files,
+CSV/JSON outputs, and the project conversation. It records the project and its experimental/analysis process. The production
+of papers, slides, and speaking material is outside its scope.
+
+Acquisition dates below come from the user-supplied file manifest, combined with the detector's elapsed timestamp.
+The device's calendar reads 1 January 2019 and cannot authenticate the 2026 dates. The nominal starts have minute-level
+precision in the manifest; their actual timing uncertainty was not recorded. All local acquisition dates are EST,
+\(\mathrm{UTC}-05{:}00\). External weather timestamps are UTC.
+
+An entry marked \emph{reconstruction} was written on 4 December, even when it discusses a November measurement.
+If an earlier analysis execution date is absent, it is stated as unrecorded. Explicitly dated archived verification and
+research records are identified as such. File modification times are not substituted for analysis execution dates.
+The chronological register and hyperlinked contents point to the actual entries and their separate source log files.
+
+No live-monitoring image, handwritten note, original signature, or saved oscilloscope waveform was supplied.
+All plots recreated here are dated 4 December. They show variables recorded during acquisition, but are not represented
+as plots made live during acquisition. Unrecorded on-site impressions, settings, and decisions have not been invented.
+
+\textbf{Assistance record.} AI assistance was used to assemble this retrospective technical record, inspect files, write
+audit code, calculate tables, and generate plots. Its narrative is a reconstruction from evidence rather than a claim
+that these words were written by the experimenter in the laboratory. Personal observations can only be added by their observer,
+with their actual date of entry.
+
+
+\section{2026-12-04: Recover the acquisition ledger and original files}\label{entry:ledger}
+\entrymeta{logs/00_campaign_setup.tex}{reconstruction}
+The evidence contains five distinct runs. Repeated Baker recordings provide a station repeat, while the tilted Baker recording changes the telescope orientation. Junior Lab is described by the experimenter as approximately the third floor of Building 4; the precise room, bay, and coordinates are not recorded. Hayden is the top floor, and Baker the sixth floor.
+\begin{center}
+\small
+\begin{tabular}{lp{32mm}p{32mm}rr}
+\toprule
+Run & Nominal start (EST) & End from elapsed time & Coincidences & Live h \\
+\midrule
+B09 & 2026-11-09 16:30 & 2026-11-10 12:41 & 11,204 & 19.053 \\
+H11 & 2026-11-11 13:00 & 2026-11-12 05:29 & 8,209 & 15.582 \\
+B12 & 2026-11-12 07:00 & 2026-11-12 14:12 & 3,812 & 6.804 \\
+J13 & 2026-11-13 16:00 & 2026-11-14 13:16 & 10,845 & 20.105 \\
+B17 & 2026-11-17 13:00 & 2026-11-20 10:33 & 37,554 & 65.619 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The complete ledger, hashes, original names, corrected aliases, and repository paths are stored in
+\path{data/raw_file_manifest.json}. There are \(71\,624\) flagged coincidence events in
+\(127.16435\) hours of logging-detector live time. All-trigger counts are larger because most logged triggers are not coincidences.
+
+The pilot file \path{FileC031(1).txt} is byte-identical to the later-named B12 file. Its SHA-256 equality was verified
+in the 4 December audit. It is one recording, not an additional run. A filename \texttt{FileC034} appeared in the supplied
+directory screenshot, but no corresponding event file was available for this reconstruction, so it contributes no counts.
+
+
+\section{2026-12-04: Preserve the first-Baker date correction}\label{entry:datefix}
+\entrymeta{logs/00_campaign_setup.tex}{reconstruction}
+
+The first uploaded Baker stream remains named \path{Baker_1630_11_10_2026.txt}. The corrected manifest in
+\path{analysis/field/analyze_field.py} assigns this same byte stream to
+\textbf{9 November 2026 at 16:30 EST}, under the alias \path{Baker_1630_11_9_2026.txt} and run code B09.
+The repository replay decompresses the original stream using the corrected analysis filename. The manifest preserves both
+names and the hash of the raw event content.
+
+The calendar date of the original correction session was not reliably logged. The current corrected code and corrected
+result tables establish which date was used in the retained analysis. Earlier B10 results are an obsolete analysis version,
+not a sixth acquisition. The misleading 2019 device calendar was also retained as evidence rather than treated as real time.
+
+Changing this assignment changes the UTC weather join, the pressure/temperature exposure, the Baker pooled reference,
+and the downstream fitted roof values. It does not change any trigger count, coincidence flag, pulse voltage, recorded dead
+time, or elapsed duration. The 4 December audit regenerated the five-minute reduction and matched the corrected baseline.
+
+
+\section{2026-12-04: Record the data fields and unresolved apparatus settings}\label{entry:fields}
+\entrymeta{logs/00_campaign_setup.tex}{reconstruction}
+
+The schema has twelve data columns; the raw stream is tab-delimited after seven comment/header lines.
+\texttt{ADC1} and \texttt{ADC2} are the high- and low-gain ADC readings of the logging detector. They are not one ADC reading
+from each of the two detectors. The manual describes the calculated \texttt{SiPM[mV]} value as a peak-voltage estimator.
+The full waveform and a separate pulse amplitude for the partner detector are not stored in these files.
+\begin{center}
+\small
+\begin{tabular}{p{31mm}p{51mm}p{62mm}}
+\toprule
+Variable & Meaning and units & Resolution / uncertainty status \\
+\midrule
+\texttt{Event} & Sequential trigger index & Integer; checked for continuity \\
+\texttt{TimeStamp[ms]} & Elapsed time since boot, ms & 1 ms precision; manual: about 1 min/day accuracy \\
+\texttt{ADC1}, \texttt{ADC2} & High/low gain ADC codes & 10-bit ADC; gain calibration not independently checked \\
+\texttt{SiPM[mV]} & Calculated peak voltage, mV & Usually printed to 0.01 mV; absolute gain error unknown \\
+\texttt{Temp[C]} & BMP280 board sensor, degrees C & 0.01 C print resolution; calibration error unavailable \\
+\texttt{Pressure[Pa]} & BMP280 pressure, Pa & Convert to hPa by dividing by 100; accuracy unverified \\
+\texttt{DeadTime[us]} & Recorded busy time since previous event, us & 1 us output granularity; partner busy state absent \\
+\texttt{Coincident} & Coincidence flag & 0/1; manual gives roughly 3 us coincidence window \\
+\texttt{ID} & Logging-detector identifier & HendrikLorentz throughout \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The scintillator dimensions \(5\times5\times1\) cm are from the manual. Active-center spacing \(D=3\) cm, exact alignment,
+zero lateral offset, two unit efficiencies, and the \(0.25\) MeV mean-deposition gate are model assumptions.
+The gate is not a measured hardware threshold and is not a calibrated conversion from mV to MeV.
+The partner device name, firmware version, exact bias and threshold settings, cable arrangement, physical spacing,
+azimuth of the tilted run, surveyed detector coordinates, and local roof sections were not supplied.

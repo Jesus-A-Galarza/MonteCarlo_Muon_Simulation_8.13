@@ -1,0 +1,142 @@
+\chapter{Concrete-equivalent fits and predictive checks}\label{log:roofs}
+\noindent\textbf{Experiment log file:} \path{logs/08_overburden_fits.tex}\par
+\subsection*{Objectives}
+Determine what concrete-equivalent overburden parameters make the nominal transport calculation reproduce the vertical rates, then test whether those same assumptions predict the unused tilted run.
+\subsection*{Procedure and apparatus}
+Keep the detector and flux scale fixed, scan a single roof-thickness parameter per site, invert each rate curve, round to a practical configuration value, and recompute with independent random seeds. Keep the tilted recording out of the fit and examine normalization and geometry sensitivity.
+\input{diagrams/model.tex}
+\noindent\textit{Diagram reconstructed from the recorded arrangement and manual; dimensions marked nominal were not measured for the uploaded pair.}
+
+\section{2026-12-04: Preserve the original forward-model mismatch and normalization choice}\label{entry:initial_mismatch}
+\entrymeta{logs/08_overburden_fits.tex}{reconstruction}
+
+\textbf{Original fit/scan execution date:} unrecorded. The retained predecessor is
+\path{analysis/field/baseline/field_simulation.json}. The original assumed 15 cm roofs give unit-scale rates about
+0.16912 Hz at Baker and Hayden, and 0.16432 Hz at the Building 4 middle position. The model's similar Baker/Hayden
+predictions do not reproduce their observed rate separation.
+
+An earlier model comparison multiplied rates by a Baker-derived efficiency-like scale of 0.9593315, calibrated using
+the pressure-only pooled Baker rate. That reduces the Hayden prediction to 0.16224 Hz and the Junior Lab prediction
+to 0.15764 Hz, still above their pressure-only observations of 0.14582 and 0.14798 Hz. The global scale cannot repair
+the relative site mismatch. This is a historical analysis stage, not the final unit-scale roof fit.
+
+The later request was to vary the matter overhead until the predicted and observed vertical rates differed by no more
+than one percent. To implement that request, the flux scale was fixed to one and the roof parameter was fitted instead.
+Changing both a free normalization and a free thickness would produce a family of solutions. The recorded choice makes
+the inversion definite while preserving that degeneracy as a limitation.
+
+
+\section{2026-12-04: Recover the roof scan and inversion procedure}\label{entry:roof_procedure}
+\entrymeta{logs/08_overburden_fits.tex}{reconstruction}
+
+The saved executable is \path{analysis/field/fit_roofs.py}. Baker uses its \texttt{upper} model position, Hayden its
+\texttt{upper} position, and Building 4 its \texttt{middle} position. These model coordinates are assumed local sections,
+not surveyed positions. Each roof is horizontal, and its underside remains fixed while the thickness grows upward.
+The roof material is concrete at \(2.30\ \mathrm{g\,cm^{-3}}\). All other solids are retained. In particular, the Building 4
+configuration still contains an additional overhead reinforced-concrete floor; its fitted roof parameter is not its total overburden.
+
+The original scan used 262,144 common random rays at seed 813, at roof grid points
+0.01, 5, 8, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 70, 80, 90, 100, 110, 120, 140, 160, 180, 220, and 260 cm. The script requires a strictly decreasing rate curve, then uses monotone cubic (PCHIP) interpolation
+to invert the curve at the observed standardized site rate. The chosen configuration rounds the interpolated thickness
+to the nearest centimeter. No tilted B12 count is used in that inversion.
+
+The fixed fitted configurations are reintegrated with 524,288 rays for each of seeds 4271 and 5881. Averaging their
+predictions checks numerical stability on independent random draws. The data target is unchanged; these new seeds do
+not provide independent experimental validation. Counting-only thickness intervals invert the 95 percent Poisson rate limits.
+A separate interval in \texttt{roof\_fit\_summary.csv} gives parameter values within one percent in rate. That tolerance
+interval is a numerical fit criterion, not a confidence interval.
+
+
+\section{2026-12-04: Record the fitted vertical results and their scope}\label{entry:roof_results}
+\entrymeta{logs/08_overburden_fits.tex}{reconstruction}
+\begin{center}
+\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Site & Chosen cm & Optimum cm & Count-only 95\% cm & Observed Hz & Reintegrated Hz & Residual \\
+\midrule
+Baker & 38 & 38.08 & [33.0, 43.3] & 0.162239 & 0.162449 & 0.129\% \\
+Hayden & 105 & 104.98 & [91.9, 118.2] & 0.145059 & 0.145219 & 0.110\% \\
+Junior Lab & 86 & 86.39 & [75.0, 97.9] & 0.145763 & 0.146023 & 0.178\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\linewidth]{figures/roof_fit_and_scale.pdf}
+\caption{Vertical roof-rate curves and absolute-scale sensitivity. Points on the left are the data used in fitting, with one-standard-deviation counting bars. New MC seeds check integration only. Reconstructed 2026-12-04.}
+\end{figure}
+The chosen concrete roof parameters are 38, 105, and 86 cm at Baker, Hayden, and Junior Lab.
+Their roof mass thicknesses are 87.4, 241.5, and 197.8 \(\mathrm{g\,cm^{-2}}\), respectively, before any other modeled material.
+The independent MC standard errors of the displayed rates are approximately 0.000147, 0.000131, and 0.000132 Hz.
+They are smaller than counting errors but exclude the much larger uncertainty in the physical assumptions.
+
+At the individual vertical-run level, the reintegrated prediction differs from B09 by +0.298 percent, B17 by +0.079 percent,
+H11 by +0.110 percent, and J13 by +0.178 percent. The request for sub-one-percent calibration residuals is therefore met
+for all four vertical runs. It does not establish one-percent prediction accuracy or actual meter-scale roof thicknesses.
+The fitted matter can absorb source normalization error, efficiency differences, gain/threshold response, geometry error,
+and unmodeled particle components as well as real material attenuation.
+
+The output files are \path{analysis/field/results/roof_fit_summary.csv}, \path{roof_fit_by_run.csv},
+\path{roof_curves.csv}, \path{normalization_sensitivity.csv}, and the three JSON files in
+\path{analysis/field/fitted_configs/}. The result CSV/JSON files take precedence over an older README whose summary
+still refers to B10 or an older 87 cm Building 4 value.
+
+
+\section{2026-12-04: Test normalization, spacing, and composition degeneracies}\label{entry:roof_degeneracy}
+\entrymeta{logs/08_overburden_fits.tex}{reconstruction}
+\begin{center}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Site & Scale 0.95, cm & Scale 0.95933, cm & Scale 1, cm & Scale 1.05, cm \\
+\midrule
+Baker & 10.12 & 15.02 & 38.08 & 66.90 \\
+Hayden & 73.99 & 79.87 & 104.98 & 134.79 \\
+Junior Lab & 55.36 & 61.24 & 86.39 & 116.29 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\linewidth]{figures/geometry_sensitivity.pdf}
+\caption{Archived geometry scenarios. The spacing values are deliberately changed inputs; they are not measured tolerances or probability distributions. The refit examples were preserved as archived numerical values; replot dated 2026-12-04.}
+\end{figure}
+A five-percent source/efficiency scale change shifts the inferred thickness by tens of centimeters. A fixed 15 cm
+Baker roof can be reproduced with the earlier 0.95933 scale, whereas the unit-scale fit gives about 38 cm. Neither
+fit measures the efficiency independently.
+
+Likewise, active-center spacing strongly affects acceptance. In the archived spacing scan, increasing spacing from
+30 to 35 mm lowers the fixed-configuration rate by roughly eleven percent, comparable to the site deficits. Separate
+illustrative refits at 30, 32.5, and 35 mm give Hayden roof parameters 105.96, 71.84, and 38.52 cm, and Junior Lab
+87.38, 53.16, and 19.96 cm. Their absolute numbers differ slightly from the chosen integer fits because they are
+separate numerical integrations. They demonstrate sensitivity, not measured changes of spacing between actual runs.
+
+The initial material-degeneracy calculation also found that the transmission from 15 cm of concrete could be matched
+by about 5.23 cm of steel, or 7.5 cm concrete plus 2.62 cm steel, within the chosen source/geometry. The exact values
+depend on stopping-power composition and angular weighting; even equal mass thickness need not produce identical
+response in all materials. A total rate cannot separately identify density, thickness, composition, and efficiency.
+
+The archived environmental coefficient scenarios move the roof parameters through roughly 34.7--41.6 cm at Baker,
+100.9--107.5 cm at Hayden, and 73.9--94.2 cm at Junior Lab. These scenario ranges are also not full systematic intervals.
+No defensible combined roof uncertainty can be formed without constraints on the actual geometry and response.
+
+
+\section{2026-12-04: Evaluate the held-out tilt without retuning the vertical fit}\label{entry:roof_holdout}
+\entrymeta{logs/08_overburden_fits.tex}{reconstruction}
+
+With the Baker roof fixed from the vertical data, the transport calculation predicts B12 at
+\(0.1380538\pm0.0001301\) Hz (MC error only), versus the standardized observation
+\(0.1530110\pm0.0024783\) Hz (counting error only). In the B12 effective exposure, the prediction is
+3,439.37 coincidences and the observation is 3,812. The prediction is 9.78 percent below the observation when the
+difference is divided by the observed rate.
+
+The observed tilt/vertical ratio is 0.9431, while the nominal fitted transport ratio is approximately 0.8498. Including
+side-crossing trajectories through full scintillator volumes raises a related model ratio to about 0.8615; this improvement
+does not reach the data. Scanning the Baker roof within its one-percent vertical-rate tolerance only changes the midplane
+tilt ratio from about 0.85088 to 0.85105. Altering the roof alone therefore cannot fix the tilt mismatch while preserving
+the vertical calibration. Even a near-zero roof gives a nominal tilted prediction of about 0.1490 Hz in that scan.
+
+The next step separated pulse-shape transfer from total-rate transport. The tilted-run failure was retained.

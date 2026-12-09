@@ -1,0 +1,226 @@
+\chapter{Muon transport: construction and numerical checks}\label{log:transport}
+\noindent\textbf{Experiment log file:} \path{logs/06_transport_and_validation.tex}\par
+\subsection*{Objectives}
+Build a configurable forward model that predicts the coincidence rate for assumed building and detector geometries. Distinguish checks of numerical implementation from validation of the actual detector pair and buildings.
+\subsection*{Procedure and apparatus}
+Integrate a ground-level muon energy--angle intensity over rays that intersect the two active center planes. Intersect each ray with material boxes, propagate the mean muon range, and require both nominal scintillator gates. Compare against independent geometry integrals, published spectra/ranges, and an external absorber example.
+\input{diagrams/model.tex}
+\noindent\textit{Diagram reconstructed from the recorded arrangement and manual; dimensions marked nominal were not measured for the uploaded pair.}
+
+\section{2026-11-12: Document the original geometry research and provisional building sections}\label{entry:buildings}
+\entrymeta{logs/06_transport_and_validation.tex}{historical checkpoint explicitly dated in archived source; entry reconstructed 2026-12-04}
+
+\textbf{Date evidence:} the archived research record \path{cosmicwatch/docs/buildings_and_access.md} explicitly says the initial
+research was checked on 12 November and the access status revisited on 17 November. This is a source-stated historical checkpoint;
+the exact time each geometry component was implemented is not recorded. The original project brief also survives as
+\texttt{upload/Eingef\"ugter Text(20261112-203703).txt}.
+
+The research separated externally documented building facts from assumptions used to create editable local sections.
+Baker was represented as a residential stack; Hayden needed separate treatment of its courtyard, wings, and openings;
+Building 4 was represented as a local reinforced-concrete section. Public architectural descriptions were not enough to
+establish the actual slab/roof assembly along a measured ray. The sampled detector coordinates were never surveyed.
+\begin{center}
+\small
+\begin{tabular}{p{24mm}p{40mm}p{80mm}}
+\toprule
+Site & Recorded physical site & Forward-model choices still assumed \\
+\midrule
+Baker & Sixth floor & Local plates; roof initially 15 cm; concrete-equivalent density \\
+Hayden & Top floor & Local roof/slab geometry; opening location and dimensions \\
+Junior Lab & Building 4, about third floor & Model position named middle; extra overhead slab retained \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The public floor-plan route required authenticated access and no authenticated structural drawings were recovered.
+The external map envelopes were approximate plan extents, not solid blankets of concrete. The decision was to expose
+unknown thicknesses, materials, and detector coordinates as configuration parameters. This creates testable scenarios,
+but does not make those scenarios as-built models.
+
+The archived access register also records failed retrievals of some Baker study PDFs. Earlier page-level structural estimates
+that could not be rechecked were retained as provisional. They were not promoted to measured inputs. The complete dated
+research/access register is copied to \path{analysis/initial/docs/buildings_and_access.md}.
+
+
+\section{2026-12-04: Recover the implemented ground muon source and angular convention}\label{entry:source}
+\entrymeta{logs/06_transport_and_validation.tex}{reconstruction}
+
+\textbf{Original implementation session date:} unrecorded. The source was present at the explicitly dated 17 November
+verification checkpoint. The retained implementation is \path{analysis/field/cw/source.py}.
+
+The model starts with the sea-level muon flux rather than simulating a primary cosmic-ray shower. Thus it does not
+propagate the muons through the atmosphere a second time. The angular intensity is per area normal to the ray,
+per steradian, per second, and per GeV of kinetic energy. Write \(K\) for ground-level kinetic energy in GeV,
+\(E=K+0.1056583755\) GeV, \(c=\cos\theta\), and
+\[
+ c_*^2=\frac{c^2+p_1^2+p_2 c^{p_3}+p_4 c^{p_5}}
+ {1+p_1^2+p_2+p_4}.
+\]
+\[
+ (p_1,p_2,p_3,p_4,p_5)=(0.102573,-0.068287,0.958633,0.0407253,0.817285).
+\]
+The implemented modified Gaisser/Guan source is
+\[
+ J(K,\theta)=0.14\left(E+\frac{3.64}{c_*^{1.29}}\right)^{-2.7}
+ \left[\frac{1}{1+1.1 E c_*/115}+\frac{0.054}{1+1.1 E c_*/850}\right]S(K),
+\]
+\[
+ S(K)=1+(s-1)\max(0,1-K/0.5),\qquad s=1\ \hbox{nominally}.
+\]
+Numerical energies are in GeV and \(J\) is in \(\mathrm{cm}^{-2}\,\mathrm{s}^{-1}\,\mathrm{sr}^{-1}\,\mathrm{GeV}^{-1}\).
+The source is integrated from \(0.010\) GeV to \(10^4\) GeV. The optional \(s=0.5\) and \(1.5\) cases perturb the soft
+source below 0.5 GeV as a stress test. They are not measured errors or a confidence interval.
+
+The approximate \(I(\theta)/I(0)\simeq\cos^2\theta\) law is an empirical surface-muon approximation near a few GeV,
+described in PDG 2022, section 30.3.1, printed page 8. It is not a fundamental law at all energies, and the main source
+keeps energy--angle correlations. The archive's integrated ratios at 30, 45, and 60 degrees are 0.735, 0.476, and 0.227,
+compared with 0.750, 0.500, and 0.250 from \(\cos^2\theta\). A tilted finite telescope samples a distribution of directions;
+its rate ratio is not obtained by inserting only its central angle into \(\cos^2\theta\).
+
+
+\section{2026-12-04: Recover the geometric integral, material propagation, and transmission estimator}\label{entry:transmission}
+\entrymeta{logs/06_transport_and_validation.tex}{reconstruction}
+
+\textbf{Original analysis date:} unrecorded. Code paths are \path{analysis/field/cw/detector.py},
+\path{cw/geometry.py}, \path{cw/transport.py}, \path{cw/materials.py}, and \path{cw/engine.py}, all relative to
+\path{analysis/field/}. A single detector samples an area and hemisphere; a pair samples one point uniformly in each
+active center plane. The two points define the ray.
+
+For parallel planes with areas \(A_1,A_2\), normal separation \(D\), and incidence angle \(\psi\) relative to the telescope normal,
+the endpoint-sampling geometric weight is
+\[
+ w_{\rm geom}=\frac{A_1A_2\cos^4\psi}{D^2}.
+\]
+Areas and \(D\) use centimeters here. The four cosine factors account for projected area and the solid-angle Jacobian
+of the second sampled point. An independent directional integration instead uses the overlap of the projected squares.
+These are alternative numerical evaluations of the same geometric acceptance.
+
+A ray is split at every box boundary; later solids override earlier ones in overlaps and a void removes mass.
+For a segment of length \(\ell\), the mass thickness is
+\[
+ X_m=\rho_m\ell_m\quad(\mathrm{g\,cm^{-2}}),
+ \qquad X_m=100\rho_m\ell_m\ \hbox{if }\ell_m\hbox{ is in meters}.
+\]
+The material table supplies a CSDA range \(\mathcal R_m(K)\). Forward propagation in a segment is
+\[
+ K_{\rm out}=\mathcal R_m^{-1}\!\left[\max(0,\mathcal R_m(K_{\rm in})-X_m)\right],
+\]
+and backward propagation adds \(X_m\) to the desired exit range before inversion. Iterating in physical order handles
+mixed materials. The minimum ground energy \(K_{\min}\) is obtained by backward propagation through the material
+and both required scintillator paths.
+The range-table interface uses MeV; thresholds are divided by 1000 before evaluation of the GeV source integral.
+
+The ideal rate is an integral, not a product evaluated at one representative energy:
+\[
+ R=\int dA\int d\Omega\int dK\,
+ J(K,\Omega)|\widehat n\!\cdot\!\widehat u|\,
+ G_{12}(\mathbf x,\Omega)\,\epsilon_{12}\,P_{\rm pass}(K,\mathbf x,\Omega).
+\]
+Here \(G_{12}\) requires a two-paddle trajectory and \(\epsilon_{12}\) is the assumed efficiency product.
+In the deterministic implementation \(P_{\rm pass}\) contains a sharp survival threshold and a nominal deposition gate.
+It is not a measured fitted probability and not an arbitrary \(\exp(-\mu X)\) attenuation coefficient.
+Energy is integrated analytically by a numerical cumulative intensity table above each ray's threshold:
+\[
+ w_{\rm shield}=w_{\rm geom}\,g_{\rm gate}\,\epsilon_{12}
+          \int_{K_{\min}}^{K_{\max}}J(K,\theta)\,dK,
+ \qquad \widehat R_{\rm shield}=\frac1M\sum_{r=1}^{M}w_{{\rm shield},r}.
+\]
+The reported transmission is the rate ratio for the same source and geometry,
+\[
+ \widehat{\mathcal T}=\frac{\overline w_{\rm shield}}{\overline w_{\rm open}},\qquad
+ \mathrm{SE}_{\rm MC}(\widehat{\mathcal T})
+ =\frac{\mathrm{sd}(w_{\rm shield}-\widehat{\mathcal T}w_{\rm open})}
+ {\sqrt M\,\overline w_{\rm open}}.
+\]
+An average survival fraction is weighted by source intensity and detector acceptance. An unweighted fraction of arbitrary
+random trial tracks would give a different answer. Common random rays reduce the integration noise in configuration differences.
+
+\textbf{Detector response approximation.} Chord lengths through each active box are multiplied by the plastic density
+and stopping power evaluated at 300 MeV. Each nominal deposit must exceed 0.25 MeV. This is a mean-MIP surrogate for
+the electronics, not a measured threshold or measured pulse-height model. The main transport model omits stochastic
+energy-loss straggling, multiple scattering in the rate transport, electromagnetic shower components, and a calibrated
+gain/trigger-efficiency law. Its quoted MC errors describe integration noise, not those physics uncertainties.
+
+
+\section{2026-11-17: Archive the numerical verification and external benchmark checks}\label{entry:verification}
+\entrymeta{logs/06_transport_and_validation.tex}{historical verification explicitly dated in archived source; entry reconstructed 2026-12-04}
+
+\textbf{Date evidence:} \path{analysis/initial/results/verification.json} explicitly records 17 November 2026 and a passed
+27-test suite. \path{analysis/initial/docs/validation_status.md} describes the same dated checkpoint. The numerical
+outputs below are archived results, reviewed in the 4 December reconstruction. Original hardware was not rerun on that date.
+\begin{center}
+\small
+\begin{tabular}{p{40mm}p{57mm}p{49mm}}
+\toprule
+Check & Archived numerical result & What it establishes \\
+\midrule
+Horizontal ground flux & $0.8024\ \mathrm{cm^{-2}\,min^{-1}}$ & Order-of-magnitude source scale \\
+Vertical flux, above 1 GeV/c & $60.37\ \mathrm{m^{-2}\,s^{-1}\,sr^{-1}}$ & Compatible scale with PDG normalization spread \\
+Pair factor, 3 cm spacing & $27.841$ quadrature; $27.892\pm0.071$ MC & Numerical geometry agreement \\
+Open-sky coincidence rate & $0.17607\pm0.00064$ Hz (MC only) & Nominal assumed telescope rate \\
+BESS six-point spectrum check & Model deviations $-2.3\%$ to $+15.8\%$ & Broad spectrum check; not soft-source calibration \\
+Water-depth relative slope & $-0.000855$ versus $-0.000900\ \mathrm{cm^{-1}}$ & About 5.0 percent slope-magnitude discrepancy \\
+Concrete range at 100 MeV & $36.64\ \mathrm{g\,cm^{-2}}$ & Table ingestion / units check \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\linewidth]{figures/simulation_benchmarks.pdf}
+\caption{Archived source, acceptance, and known-absorber checks. Curves replotted on 2026-12-04 from the saved numerical tables; these are not local calibration measurements.}
+\end{figure}
+
+The open-roof manual histogram gives about 0.18825 Hz when its visible bins are summed, around 6.5 percent above the
+nominal model. Unknown spacing, event selection, gain, and mixed-particle content prevent a matched instrument validation.
+The manual text's roof/indoor comparison implies \(1/1.27=0.787\); a visible-bin extraction instead gives
+\(0.13835/0.18825=0.735\). The discrepancy was recorded rather than silently choosing one denominator. Neither number
+is a measurement made with this project's pair under surveyed conditions.
+
+The water calculation checks a measured, shallow external absorber in an approximate published geometry. Its 5 percent
+slope discrepancy is specific to that observable; it is not a claim that this building model is accurate to 5 percent.
+The test suite covers interpolation, forward/backward transport, monotonicity, geometry, live time, and statistical intervals.
+It cannot determine missing detector spacing or building geometry. The exact test command and result file are preserved.
+
+
+\section{2026-12-04: Record the pilot reduction, planning counts, and unrealized acquisition plan}\label{entry:planning}
+\entrymeta{logs/06_transport_and_validation.tex}{reconstruction}
+
+\textbf{Original planning session date:} not individually logged; the results are present in the 17 November verification
+archive. At the early stage, the pilot was known only as FileC031, with no authenticated site/angle assignment.
+Its raw rate was \(3812/24495.865402=0.155618\pm0.002520\) Hz. Early/late halves contained 1,886 and 1,926
+coincidences, with a rate ratio of 1.0211 and 95 percent counting interval [0.9578, 1.0887]. That was a stability
+check within one stream, not a building comparison. The pilot was later identified as B12, the tilted run.
+
+The original planning calculation used the wall rate \(0.146844\) Hz for expected counts per scheduled hour, so that
+logged busy time was already represented in the wall-time count budget. Equal-duration reference and target runs have
+approximately \(\sigma_q/q\simeq\sqrt{1/N_1+1/N_2}\). For transmission \(t\) and unattenuated expected count \(N\)
+in each of two equal-duration runs, the median likelihood-ratio planning sensitivity used
+\[
+ Z^2=2N\left[\ln\frac{2}{1+t}+t\ln\frac{2t}{1+t}\right].
+\]
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+Hours per run & Expected reference count & Ratio counting SE & 3-sigma deficit & 5-sigma deficit \\
+\midrule
+6 & 3,172 & 2.51\% & 7.39\% & 12.16\% \\
+12 & 6,344 & 1.78\% & 5.26\% & 8.68\% \\
+24 & 12,687 & 1.26\% & 3.73\% & 6.18\% \\
+36 & 19,031 & 1.03\% & 3.05\% & 5.06\% \\
+48 & 25,375 & 0.89\% & 2.65\% & 4.39\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=.99\linewidth]{figures/planning_and_soft_source.pdf}
+\caption{Archived feasibility and source-shape scenarios, replotted 2026-12-04. Planned sensitivities include counting noise but not apparatus or weather systematics.}
+\end{figure}
+
+An early four-day proposal called for an outdoor/upper/lower/upper/outdoor sequence with move time. That sequence was a
+proposal and was not the executed five-run acquisition ledger. The actual ledger totals more than four days of wall time.
+No outdoor or known-absorber run from the actual detector pair is supplied. The later user constraint rules out acquiring
+extra data, so the analysis proceeds through existing-data checks and explicitly leaves those calibration gaps unresolved.
